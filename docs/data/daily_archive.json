@@ -1,10 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T08:41:35",
+  "updatedAt": "2026-11-30T08:42:55",
   "timezone": "Asia/Taipei",
   "todayKey": "20261130",
-  "count": 65,
+  "count": 66,
   "days": [
+    {
+      "dateKey": "20261205",
+      "date": "2026-12-05",
+      "dateLine1": "115年12月5日 農曆十月廿七",
+      "dateLine2": "丙午 [馬] 年己亥月癸丑日",
+      "fortuneLevel": "中吉",
+      "mainTheme": "塑繪開運",
+      "secondaryTheme": "順水流財",
+      "summaryText": "把握今日良機，塑繪願景，與友共聚，避開嫁娶與開市。",
+      "rocDate": "115年12月5日",
+      "gif": "assets/daily/daily_20261205.gif",
+      "preview": "assets/daily/daily_20261205_preview.jpg",
+      "last": "assets/daily/daily_20261205_last.jpg",
+      "mp4": "assets/daily/daily_20261205.mp4",
+      "page": "daily/20261205.html"
+    },
     {
       "dateKey": "20261204",
       "date": "2026-12-04",

@@ -1,10 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T08:44:32",
+  "updatedAt": "2026-12-01T08:41:09",
   "timezone": "Asia/Taipei",
-  "todayKey": "20261130",
-  "count": 67,
+  "todayKey": "20261201",
+  "count": 68,
   "days": [
+    {
+      "dateKey": "20261207",
+      "date": "2026-12-07",
+      "dateLine1": "115年12月7日 農曆十月廿九",
+      "dateLine2": "丙午 [馬] 年庚子月乙卯日",
+      "fortuneLevel": "中吉",
+      "mainTheme": "祭祀開運",
+      "secondaryTheme": "順水流財",
+      "summaryText": "今天祭祀可為運勢加分，勿做不必要之事。",
+      "rocDate": "115年12月7日",
+      "gif": "assets/daily/daily_20261207.gif",
+      "preview": "assets/daily/daily_20261207_preview.jpg",
+      "last": "assets/daily/daily_20261207_last.jpg",
+      "mp4": "assets/daily/daily_20261207.mp4",
+      "page": "daily/20261207.html"
+    },
     {
       "dateKey": "20261206",
       "date": "2026-12-06",

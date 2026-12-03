@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03T08:41:24",
+  "timezone": "Asia/Taipei",
+  "date": "2026-12-09",
+  "dateKey": "20261209",
+  "rocDate": "115年12月9日",
+  "lunarDate": "農曆冬月初一",
+  "dateLine1": "115年12月9日 農曆冬月初一",
+  "dateLine2": "丙午 [馬] 年庚子月丁巳日",
+  "dayGanZhi": "丁巳",
+  "dayAnimalHint": "馬",
+  "fortuneLevel": "中吉",
+  "fortuneScore": 69,
+  "mainTheme": "順水流財",
+  "secondaryTheme": "祭祀開運",
+  "yi": [
+    "祭祀",
+    "解除",
+    "餘事勿取"
+  ],
+  "ji": [
+    "諸事不宜"
+  ],
+  "summaryText": "祭祀開運順水流財，放下不必要的事務迎接新機遇。",
+  "shortMessage": "今日丁巳日，祭祀開運，放下不必要的事，迎接順水流財的運勢！",
+  "ctaLine": "想知道的不只是今天，還有你今年的方向？",
+  "ctaProduct": "名序｜流年分析",
+  "ctaUrl": "https://mingxu.mingxu.workers.dev/",
+  "brandName": "名序",
+  "brandTagline": "新生兒命名 ‧ 專業改名 ‧ 流年運勢",
+  "page": "daily/20261209.html",
+  "media": {
+    "gif": "assets/daily/daily_20261209.gif",
+    "webp": "assets/daily/daily_20261209.webp",
+    "preview": "assets/daily/daily_20261209_preview.jpg",
+    "last": "assets/daily/daily_20261209_last.jpg",
+    "mp4": "assets/daily/daily_20261209.mp4",
+    "shareImage": "assets/daily/daily_20261209_last.jpg",
+    "scene": "assets/daily/scene_20261209.jpg",
+    "scenePng": "assets/daily/scene_20261209.png",
+    "gifDated": "assets/daily/daily_20261209.gif",
+    "previewDated": "assets/daily/daily_20261209_preview.jpg",
+    "lastDated": "assets/daily/daily_20261209_last.jpg",
+    "mp4Dated": "assets/daily/daily_20261209.mp4",
+    "latestGif": "assets/daily/latest.gif",
+    "latestPreview": "assets/daily/latest_preview.jpg",
+    "latestLast": "assets/daily/latest_last.jpg",
+    "latestMp4": "assets/daily/latest.mp4"
+  },
+  "fortuneNote": "公共日曆吉凶；宜忌來自農曆通書資料，非個人命盤。"
+}

@@ -307,6 +307,7 @@ def write_sitemap(folder: Path) -> None:
         "/liunian.html",
         "/works.html",
         "/faq.html",
+        "/privacy.html",
         "/contact.html",
     ]
     lines = [

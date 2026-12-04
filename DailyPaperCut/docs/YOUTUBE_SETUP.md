@@ -15,10 +15,15 @@
 DailyPaperCut/config/youtube_client_secret.json
 ```
 
-6. 若第一次用 OAuth：到 **OAuth 同意畫面**
+6. 若第一次用 OAuth：到 **OAuth 同意畫面**（或 **Google Auth Platform → Audience**）
    - 使用者類型可選「外部」
    - 測試期間把你的 Google 帳號加進「測試使用者」
    - 範圍會在授權時要求 `youtube.upload`
+   - **重要**：若狀態一直停在「測試 (Testing)」，refresh token **約 7 天就失效**（`invalid_grant`）。  
+     個人／自家排程請點 **Publish app（發布應用程式）**，改成 **正式環境 (In production)**，再重新跑一次本機授權。  
+     這不是「永久密碼」，而是長效 refresh token；未使用超過約 6 個月、或你撤銷授權仍會失效。  
+   - 若「發布應用程式」按鈕反灰：到 **品牌** 補齊 **首頁網址**、**隱私權政策網址**（可用  
+     `https://mingxu.mingxu.workers.dev/` 與 `https://mingxu.mingxu.workers.dev/privacy.html`），儲存後再回 **目標對象** 發布。
 
 ## 2. 本機授權（只需一次）
 
@@ -94,5 +99,7 @@ YOUTUBE_PRIVACY=private
 |------|------|
 | `Access Not Configured` | Cloud 專案未啟用 YouTube Data API v3 |
 | `access_denied` / 測試使用者 | OAuth 同意畫面加上你的帳號為測試者 |
-| token 過期 | 再跑一次 `python youtube_auth.py` |
+| 約每 7 天 `invalid_grant` / Token expired or revoked | OAuth 仍在「測試」：到同意畫面／Audience **Publish app**，再跑 `python youtube_auth.py` |
+| token 過期（偶發） | 再跑一次 `python youtube_auth.py` |
 | 上傳成功但不是 Shorts 分頁 | 確認為直式、≤60 秒，標題／說明含 `#Shorts` |
+| 授權時出現「未經驗證的應用程式」 | 個人用可按「進階 → 繼續」；若要給外人用才需送 Google 驗證 |

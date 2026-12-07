@@ -1,4 +1,4 @@
-/** 名序官網 · 互動與無障礙 */
+/** 名序官網 · 互動與無障礙（含服務下拉） */
 (function () {
   const toggle = document.getElementById("navToggle");
   const nav = document.getElementById("siteNav");
@@ -13,26 +13,49 @@
   }
 
   if (toggle && nav) {
-    toggle.addEventListener("click", (e) => {
+    toggle.addEventListener("click", function (e) {
       e.stopPropagation();
       setNavOpen(!nav.classList.contains("open"));
     });
-    nav.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => setNavOpen(false));
+    nav.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        setNavOpen(false);
+      });
     });
     if (backdrop) {
-      backdrop.addEventListener("click", () => setNavOpen(false));
+      backdrop.addEventListener("click", function () {
+        setNavOpen(false);
+      });
     }
-    document.addEventListener("keydown", (e) => {
+    document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") setNavOpen(false);
+    });
+
+    nav.querySelectorAll(".nav-sub-toggle").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const li = btn.closest(".nav-item-has-sub");
+        if (!li) return;
+        const open = !li.classList.contains("is-open");
+        nav.querySelectorAll(".nav-item-has-sub").forEach(function (other) {
+          if (other !== li) {
+            other.classList.remove("is-open");
+            const ob = other.querySelector(".nav-sub-toggle");
+            if (ob) ob.setAttribute("aria-expanded", "false");
+          }
+        });
+        li.classList.toggle("is-open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
     });
   }
 
   const reveals = document.querySelectorAll(".reveal");
   if (reveals.length && "IntersectionObserver" in window) {
     const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
+      function (entries) {
+        entries.forEach(function (e) {
           if (e.isIntersecting) {
             e.target.classList.add("visible");
             io.unobserve(e.target);
@@ -41,8 +64,12 @@
       },
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
     );
-    reveals.forEach((el) => io.observe(el));
+    reveals.forEach(function (el) {
+      io.observe(el);
+    });
   } else {
-    reveals.forEach((el) => el.classList.add("visible"));
+    reveals.forEach(function (el) {
+      el.classList.add("visible");
+    });
   }
 })();

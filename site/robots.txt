@@ -1,5 +1,10 @@
 User-agent: *
 Allow: /
 Disallow: /xmas-okinawa-gift.html
+Disallow: /WEBSITE_AUDIT.md
+Disallow: /WEBSITE_ARCHITECTURE.md
+Disallow: /WEBSITE_CHANGELOG.md
+Disallow: /WEBSITE_TEST_REPORT.md
+Disallow: /SEO_KEYWORD_MAP.md
 
 Sitemap: https://mingxu.mingxu.workers.dev/sitemap.xml

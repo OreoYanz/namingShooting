@@ -8,5 +8,6 @@ workers_dev = true
 # 與 GitHub Pages 相同：公開根目錄為 docs/
 [assets]
 directory = "./docs"
+# Serves docs/404.html for unknown paths
 not_found_handling = "404-page"
 html_handling = "auto-trailing-slash"

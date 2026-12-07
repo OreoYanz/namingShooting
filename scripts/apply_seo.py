@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://mingxu.mingxu.workers.dev"
 OG_IMAGE = f"{BASE}/assets/logo.png"
-CSS_VER = "1.0.15"
+CSS_VER = "1.0.60"
 
 PAGES = {
     "index.html": {
@@ -67,6 +67,63 @@ PAGES = {
         "keywords": "聯絡名序,命名諮詢,Line取名,名序客服",
         "path": "/contact.html",
         "og_type": "website",
+    },
+    "daily.html": {
+        "title": "每日吉祥｜宜忌與剪紙日曆｜名序",
+        "description": "名序每日吉祥：宜忌提醒與剪紙日曆，依日期閱讀今日與歷史內容，作為生活節奏參考。",
+        "keywords": "每日吉祥,宜忌,剪紙,名序日曆",
+        "path": "/daily.html",
+        "og_type": "website",
+    },
+    "privacy.html": {
+        "title": "隱私權政策｜名序",
+        "description": "名序隱私權政策：說明網站與諮詢過程中個人資料的蒐集、使用與保護方式。",
+        "keywords": "隱私權政策,名序",
+        "path": "/privacy.html",
+        "og_type": "website",
+    },
+    "guides/index.html": {
+        "title": "命名知識｜怎麼選服務・八字五格・字輩｜名序",
+        "description": "名序命名知識文章索引：如何選擇命名服務、命名方法、八字與五格、字輩與喜用字等實用說明。",
+        "keywords": "命名知識,姓名學文章,八字五格,名序guides",
+        "path": "/guides/index.html",
+        "og_type": "website",
+    },
+    "knowledge/index.html": {
+        "title": "姓名學知識｜新生兒命名・五行八字・改名・流年｜名序",
+        "description": "名序姓名學知識庫：新生兒命名、五行與八字、姓名學、成人改名、流年命理與文字音韻分類入口，並連結既有命名知識文章。",
+        "keywords": "姓名學知識,新生兒命名知識,五行八字,成人改名,流年命理,文字音韻,名序",
+        "path": "/knowledge/index.html",
+        "og_type": "website",
+    },
+    "names/index.html": {
+        "title": "名字寓意｜常用漢字寓意資料庫入口｜名序",
+        "description": "名序名字寓意資料庫入口：之後將提供常用漢字字義、音韻與命名參考；本頁為 Phase 1 入口，不含重複文章內容。",
+        "keywords": "名字寓意,漢字寓意,取名字義,名序",
+        "path": "/names/index.html",
+        "og_type": "website",
+    },
+    "tools/index.html": {
+        "title": "命名工具｜字義・筆畫・音韻・五格說明｜名序",
+        "description": "名序命名工具入口：字義、筆畫、音韻與五格說明工具規劃中；本機運算、不上傳個資。先從知識與服務了解命名。",
+        "keywords": "命名工具,字義查詢,筆畫,音韻,五格,名序",
+        "path": "/tools/index.html",
+        "og_type": "website",
+    },
+    "sitemap.html": {
+        "title": "網站地圖｜名序",
+        "description": "名序網站地圖：服務、知識、每日吉祥、案例與聯絡頁面索引，方便瀏覽全站結構。",
+        "keywords": "網站地圖,名序sitemap",
+        "path": "/sitemap.html",
+        "og_type": "website",
+    },
+    "404.html": {
+        "title": "找不到頁面｜名序",
+        "description": "您所尋找的頁面不存在或已移動。請返回名序首頁、知識庫或聯絡我們。",
+        "keywords": "404,名序",
+        "path": "/404.html",
+        "og_type": "website",
+        "robots": "noindex,follow",
     },
 }
 
@@ -209,6 +266,26 @@ def page_json_ld(filename: str, meta: dict) -> list[dict]:
                 "mainEntity": ORG_LD,
             }
         )
+    elif filename in (
+        "knowledge/index.html",
+        "names/index.html",
+        "tools/index.html",
+        "guides/index.html",
+        "daily.html",
+        "works.html",
+        "sitemap.html",
+    ):
+        blocks.append(
+            {
+                "@context": "https://schema.org",
+                "@type": "CollectionPage",
+                "name": meta["title"].split("｜")[0],
+                "url": url,
+                "description": meta["description"],
+                "isPartOf": {"@type": "WebSite", "name": "名序", "url": f"{BASE}/"},
+                "inLanguage": "zh-Hant",
+            }
+        )
 
     if filename != "index.html":
         name_map = {
@@ -219,6 +296,14 @@ def page_json_ld(filename: str, meta: dict) -> list[dict]:
             "works.html": "真實案例",
             "faq.html": "常見問題",
             "contact.html": "聯絡方式",
+            "daily.html": "每日吉祥",
+            "privacy.html": "隱私權政策",
+            "guides/index.html": "命名知識",
+            "knowledge/index.html": "姓名學知識",
+            "names/index.html": "名字寓意",
+            "tools/index.html": "命名工具",
+            "sitemap.html": "網站地圖",
+            "404.html": "找不到頁面",
         }
         blocks.append(
             {
@@ -243,8 +328,16 @@ def page_json_ld(filename: str, meta: dict) -> list[dict]:
     return blocks
 
 
+def asset_prefix(filename: str) -> str:
+    depth = filename.count("/")
+    return "../" * depth if depth else ""
+
+
 def build_head(filename: str, meta: dict) -> str:
     url = BASE + meta["path"]
+    prefix = asset_prefix(filename)
+    robots = meta.get("robots", "index,follow,max-image-preview:large")
+    googlebot = "noindex,follow" if "noindex" in robots else "index,follow"
     ld_scripts = "\n".join(
         f'  <script type="application/ld+json">\n{dumps_ld(block)}\n  </script>'
         for block in page_json_ld(filename, meta)
@@ -256,8 +349,8 @@ def build_head(filename: str, meta: dict) -> str:
   <meta name="description" content="{meta['description']}" />
   <meta name="keywords" content="{meta['keywords']}" />
   <meta name="author" content="名序" />
-  <meta name="robots" content="index,follow,max-image-preview:large" />
-  <meta name="googlebot" content="index,follow" />
+  <meta name="robots" content="{robots}" />
+  <meta name="googlebot" content="{googlebot}" />
   <link rel="canonical" href="{url}" />
   <meta name="theme-color" content="#f7f4ef" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -273,11 +366,11 @@ def build_head(filename: str, meta: dict) -> str:
   <meta name="twitter:title" content="{meta['title']}" />
   <meta name="twitter:description" content="{meta['description']}" />
   <meta name="twitter:image" content="{OG_IMAGE}" />
-  <link rel="icon" href="assets/logo.png" type="image/png" />
-  <link rel="apple-touch-icon" href="assets/logo.png" />
-  <link rel="stylesheet" href="css/site.css?v={CSS_VER}" />
-  <script src="js/tracking-config.js?v={CSS_VER}"></script>
-  <script src="js/tracking.js?v={CSS_VER}"></script>
+  <link rel="icon" href="{prefix}assets/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="{prefix}assets/logo.png" />
+  <link rel="stylesheet" href="{prefix}css/site.css?v={CSS_VER}" />
+  <script src="{prefix}js/tracking-config.js?v={CSS_VER}"></script>
+  <script src="{prefix}js/tracking.js?v={CSS_VER}"></script>
 {ld_scripts}
 </head>"""
 
@@ -299,6 +392,7 @@ def patch_html(path: Path, filename: str, meta: dict) -> None:
 
 
 def write_sitemap(folder: Path) -> None:
+    """Merge core pages + existing daily URLs so history is never dropped."""
     entries = [
         "/",
         "/about.html",
@@ -309,13 +403,42 @@ def write_sitemap(folder: Path) -> None:
         "/faq.html",
         "/privacy.html",
         "/contact.html",
+        "/daily.html",
+        "/guides/index.html",
+        "/knowledge/index.html",
+        "/names/index.html",
+        "/tools/index.html",
+        "/sitemap.html",
     ]
+    existing = folder / "sitemap.xml"
+    daily: list[str] = []
+    if existing.exists():
+        for m in re.findall(r"<loc>(https://mingxu\.mingxu\.workers\.dev/daily/\d{8}\.html)</loc>", existing.read_text(encoding="utf-8", errors="replace")):
+            path = m.replace(BASE, "")
+            if path not in daily:
+                daily.append(path)
+    # also discover from folder
+    daily_dir = folder / "daily"
+    if daily_dir.is_dir():
+        for p in sorted(daily_dir.glob("????????.html"), reverse=True):
+            path = f"/daily/{p.name}"
+            if path not in daily:
+                daily.append(path)
+    knowledge_articles: list[str] = []
+    knowledge_dir = folder / "knowledge"
+    if knowledge_dir.is_dir():
+        for p in sorted(knowledge_dir.glob("*.html")):
+            if p.name == "index.html":
+                continue
+            path = f"/knowledge/{p.name}"
+            if path not in knowledge_articles and path not in entries:
+                knowledge_articles.append(path)
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
         "",
     ]
-    for path in entries:
+    for path in entries + knowledge_articles + daily:
         lines.append("  <url>")
         lines.append(f"    <loc>{BASE}{path}</loc>")
         lines.append("  </url>")
@@ -323,13 +446,21 @@ def write_sitemap(folder: Path) -> None:
     lines.append("</urlset>")
     lines.append("")
     (folder / "sitemap.xml").write_text("\n".join(lines), encoding="utf-8", newline="\n")
-    print(f"updated {folder.relative_to(ROOT)}/sitemap.xml")
+    print(
+        f"updated {folder.relative_to(ROOT)}/sitemap.xml "
+        f"({len(entries)+len(knowledge_articles)+len(daily)} urls)"
+    )
 
 
 def write_robots(folder: Path) -> None:
     text = f"""User-agent: *
 Allow: /
 Disallow: /xmas-okinawa-gift.html
+Disallow: /WEBSITE_AUDIT.md
+Disallow: /WEBSITE_ARCHITECTURE.md
+Disallow: /WEBSITE_CHANGELOG.md
+Disallow: /WEBSITE_TEST_REPORT.md
+Disallow: /SEO_KEYWORD_MAP.md
 
 Sitemap: {BASE}/sitemap.xml
 """

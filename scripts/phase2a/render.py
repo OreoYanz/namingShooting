@@ -7,7 +7,7 @@ from typing import Any
 
 BASE = "https://mingxu.mingxu.workers.dev"
 OG_IMAGE = f"{BASE}/assets/logo.png"
-CSS_VER = "1.0.80"
+CSS_VER = "1.0.81"
 
 
 def dumps_ld(obj: Any) -> str:

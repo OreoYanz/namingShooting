@@ -123,7 +123,7 @@
       '">命名案例</a></li>' +
       '<li><a href="' +
       u("guides/index.html") +
-      '">命名知識（原 guides）</a></li>' +
+      '">命名知識</a></li>' +
       '<li><a href="' +
       u("faq.html") +
       '">常見問題</a></li>' +

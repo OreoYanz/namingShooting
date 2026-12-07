@@ -329,6 +329,7 @@ def write_sitemap(folder: Path) -> None:
 def write_robots(folder: Path) -> None:
     text = f"""User-agent: *
 Allow: /
+Disallow: /xmas-okinawa-gift.html
 
 Sitemap: {BASE}/sitemap.xml
 """

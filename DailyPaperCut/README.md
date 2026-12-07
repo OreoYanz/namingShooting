@@ -1,6 +1,28 @@
 # 名序｜每日吉祥剪紙引擎（DailyPaperCut）
 
-第一階段：產生 → 預覽 → 人工確認 → 發布（**不自動發布**）。
+日更可**無人值守**：排程跑 `run_daily_auto.py` → 自動合成 → 預設自動上官網＋YouTube；Meta 可選自動。
+
+## 無人值守（推薦）
+
+```powershell
+cd DailyPaperCut
+# 確認 .env 已設 OPENAI_API_KEY、Gmail（可選）、YouTube token（可選）
+# 檢查今天起 7 天，缺的才產生（預產週末／休假）
+.\run_daily_auto.bat
+# .\run_daily_auto.bat --days 14
+# .\run_daily_auto.bat --start 20261110 --days 7
+
+# 掛 Windows 工作排程（預設每天 07:30；建議每週至少跑一次）
+.\install_daily_task.ps1
+# .\install_daily_task.ps1 -Time "08:00"
+# 立刻觸發：schtasks /Run /TN MingxuDailyPaperCut
+```
+
+- 日誌：`DailyPaperCut/logs/`
+- **預設視窗 7 天**（含今天）；已有 GIF／MP4 的日期略過（`--force` 才重跑）
+- **未來日**：寫入官網排程，到當天自動顯示；不洗 YouTube／Gmail／Meta
+- **今天**：沿用 `AUTO_PUBLISH_SITE`／`AUTO_PUBLISH_YOUTUBE`；Meta 需設 `AUTO_PUBLISH_META=…`
+- **素材池仍需夠用**；一次補 7 天會多耗素材，池空了再開「素材工作室」
 
 ## 快速開始
 
@@ -28,7 +50,7 @@ uvicorn ui.web_app:app --reload --port 8765
 
 | 頁面 | 用途 |
 |------|------|
-| **每日產生** | 取公共吉凶＋宜忌 → 從素材池取圖 → 場景／GIF／MP4／文案 → **自動寄信＋上官網＋YouTube Shorts** |
+| **每日產生** | 取公共吉凶＋宜忌 → 從素材池取圖 → 場景／GIF／MP4／文案 → **自動寄信＋上官網＋YouTube Shorts**（亦可 `run_daily_auto` 排程） |
 | **素材工作室** | 依 `materials/assets/` **資料夾**類別生成圖像；資料夾增減後選單自動更新。每日產生只取用池內檔案 |
 
 ## 產出位置

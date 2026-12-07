@@ -62,7 +62,7 @@ ARTICLES = [
             ("what-is-naming-study.html", "姓名學是什麼？"),
         ],
         "guides": [
-            ("../guides/naming-methods.html", "命名方法概覽（原 guides）"),
+            ("../guides/naming-methods.html", "命名方法概覽"),
         ],
         "cta": {
             "heading": "需要在規則說明清楚的前提下選名？",
@@ -132,7 +132,7 @@ ARTICLES = [
             ("what-is-naming-study.html", "姓名學是什麼？"),
         ],
         "guides": [
-            ("../guides/how-to-choose.html", "如何選擇命名服務（原 guides）"),
+            ("../guides/how-to-choose.html", "如何選擇命名服務"),
         ],
         "cta": {
             "heading": "想要可比較、可說明的姓名方案？",
@@ -209,8 +209,8 @@ ARTICLES = [
             ("name-auspicious-analysis.html", "姓名吉凶怎麼看？"),
         ],
         "guides": [
-            ("../guides/rename-reason.html", "為什麼想改名（原 guides）"),
-            ("../guides/rename-timing.html", "改名時機（原 guides）"),
+            ("../guides/rename-reason.html", "為什麼想改名"),
+            ("../guides/rename-timing.html", "改名時機"),
         ],
         "cta": {
             "heading": "已確定方向，需要專業改名方案？",
@@ -293,7 +293,7 @@ ARTICLES = [
             ("choosing-chinese-characters.html", "取名字如何挑選中文字？"),
         ],
         "guides": [
-            ("../guides/rename-timing.html", "改名時機（原 guides）"),
+            ("../guides/rename-timing.html", "改名時機"),
         ],
         "cta": {
             "heading": "選名階段需要專業協助？",
@@ -362,7 +362,7 @@ ARTICLES = [
             ("name-phonology.html", "中文名字怎麼搭配才好聽？"),
         ],
         "guides": [
-            ("../guides/rename-reason.html", "為什麼想改名（原 guides）"),
+            ("../guides/rename-reason.html", "為什麼想改名"),
         ],
         "cta": {
             "heading": "還在選新名，希望一次選到願意長期用的？",
@@ -431,7 +431,7 @@ ARTICLES = [
             ("what-is-bazi.html", "八字是什麼？"),
         ],
         "guides": [
-            ("../guides/auspicious-days.html", "今日宜忌與吉祥日（原 guides）"),
+            ("../guides/auspicious-days.html", "今日宜忌與吉祥日"),
         ],
         "cta": {
             "heading": "想把今年節奏整理成可讀的參考？",
@@ -505,7 +505,7 @@ ARTICLES = [
             ("what-is-bazi.html", "八字是什麼？"),
         ],
         "guides": [
-            ("../guides/auspicious-days.html", "今日宜忌與吉祥日（原 guides）"),
+            ("../guides/auspicious-days.html", "今日宜忌與吉祥日"),
         ],
         "cta": {
             "heading": "想要結構化的流年參考說明？",
@@ -573,7 +573,7 @@ ARTICLES = [
             ("adult-rename-guide.html", "成人改名完整指南"),
         ],
         "guides": [
-            ("../guides/auspicious-days.html", "今日宜忌與吉祥日（原 guides）"),
+            ("../guides/auspicious-days.html", "今日宜忌與吉祥日"),
         ],
         "cta": {
             "heading": "需要一次把未來數年節奏整理起來？",
@@ -643,7 +643,7 @@ ARTICLES = [
             ("newborn-naming-taboos.html", "新生兒命名常見禁忌"),
         ],
         "guides": [
-            ("../guides/phonology.html", "音韻與讀音（原 guides）"),
+            ("../guides/phonology.html", "音韻與讀音"),
         ],
         "cta": {
             "heading": "想在音韻與寓意之間取得平衡？",
@@ -712,8 +712,8 @@ ARTICLES = [
             ("name-wuxing.html", "姓名中的五行怎麼看？"),
         ],
         "guides": [
-            ("../guides/preferred-chars.html", "喜用字與用字偏好（原 guides）"),
-            ("../guides/zibei.html", "字輩取名（原 guides）"),
+            ("../guides/preferred-chars.html", "喜用字與用字偏好"),
+            ("../guides/zibei.html", "字輩取名"),
         ],
         "cta": {
             "heading": "需要把選字收成完整姓名方案？",

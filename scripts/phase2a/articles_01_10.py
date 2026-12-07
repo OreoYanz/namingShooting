@@ -78,7 +78,7 @@ ARTICLES = [
             ("newborn-naming-taboos.html", "新生兒命名常見禁忌"),
         ],
         "guides": [
-            ("../guides/how-to-choose.html", "如何選擇命名服務（原 guides）"),
+            ("../guides/how-to-choose.html", "如何選擇命名服務"),
         ],
         "cta": {
             "heading": "需要專人依條件協助命名？",
@@ -157,7 +157,7 @@ ARTICLES = [
             ("newborn-naming-start.html", "新生兒取名字怎麼開始？"),
         ],
         "guides": [
-            ("../guides/naming-methods.html", "命名方法概覽（原 guides）"),
+            ("../guides/naming-methods.html", "命名方法概覽"),
         ],
         "cta": {
             "heading": "想依出生資料做完整命名評估？",
@@ -233,8 +233,8 @@ ARTICLES = [
             ("newborn-naming-taboos.html", "新生兒命名常見禁忌"),
         ],
         "guides": [
-            ("../guides/phonology.html", "音韻與讀音（原 guides）"),
-            ("../guides/preferred-chars.html", "喜用字與用字偏好（原 guides）"),
+            ("../guides/phonology.html", "音韻與讀音"),
+            ("../guides/preferred-chars.html", "喜用字與用字偏好"),
         ],
         "cta": {
             "heading": "想把候選收成可討論的方案？",
@@ -312,7 +312,7 @@ ARTICLES = [
             ("name-stroke-count.html", "姓名筆畫怎麼計算？"),
         ],
         "guides": [
-            ("../guides/how-to-choose.html", "如何選擇命名服務（原 guides）"),
+            ("../guides/how-to-choose.html", "如何選擇命名服務"),
         ],
         "cta": {
             "heading": "想在條件與忌諱之間找到可說明的方案？",
@@ -382,7 +382,7 @@ ARTICLES = [
             ("newborn-bazi-naming.html", "新生兒命名要看八字嗎？"),
         ],
         "guides": [
-            ("../guides/naming-methods.html", "命名方法概覽（原 guides）"),
+            ("../guides/naming-methods.html", "命名方法概覽"),
         ],
         "cta": {
             "heading": "想把出生資料整理成可討論的報告？",
@@ -456,7 +456,7 @@ ARTICLES = [
             ("name-wuxing.html", "姓名中的五行怎麼看？"),
         ],
         "guides": [
-            ("../guides/naming-methods.html", "命名方法概覽（原 guides）"),
+            ("../guides/naming-methods.html", "命名方法概覽"),
         ],
         "cta": {
             "heading": "想在命理參考與用字之間取得平衡？",
@@ -529,7 +529,7 @@ ARTICLES = [
             ("newborn-bazi-naming.html", "新生兒命名要看八字嗎？"),
         ],
         "guides": [
-            ("../guides/naming-methods.html", "命名方法概覽（原 guides）"),
+            ("../guides/naming-methods.html", "命名方法概覽"),
         ],
         "cta": {
             "heading": "想要說明清楚的命名參考，而不是一句缺補？",
@@ -602,7 +602,7 @@ ARTICLES = [
             ("what-is-naming-study.html", "姓名學是什麼？"),
         ],
         "guides": [
-            ("../guides/preferred-chars.html", "喜用字與用字偏好（原 guides）"),
+            ("../guides/preferred-chars.html", "喜用字與用字偏好"),
         ],
         "cta": {
             "heading": "需要把用字規則說清楚的命名方案？",
@@ -673,7 +673,7 @@ ARTICLES = [
             ("name-auspicious-analysis.html", "姓名吉凶怎麼看？"),
         ],
         "guides": [
-            ("../guides/naming-methods.html", "命名方法概覽（原 guides）"),
+            ("../guides/naming-methods.html", "命名方法概覽"),
         ],
         "cta": {
             "heading": "想看重說明過程的姓名方案？",
@@ -747,7 +747,7 @@ ARTICLES = [
             ("what-is-naming-study.html", "姓名學是什麼？"),
         ],
         "guides": [
-            ("../guides/naming-methods.html", "命名方法概覽（原 guides）"),
+            ("../guides/naming-methods.html", "命名方法概覽"),
         ],
         "cta": {
             "heading": "想比較姓名結構時仍保留完整說明？",

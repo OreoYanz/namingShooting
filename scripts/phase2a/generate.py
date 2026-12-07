@@ -108,11 +108,10 @@ def update_knowledge_index(evergreen: list[dict], annual: list[dict]) -> None:
     )
     cards.append(
         f'''<article class="category-card" id="年度專題">
-      <h3>年度專題 <span class="meta">（時效內容，與常青文分開）</span></h3>
-      <p>歲末整理與隔年干支／生肖文化指南。舊年度文章保留作歷史知識，不以新文覆蓋。</p>
-      <p class="meta">本期專題</p>
+      <h3>年度專題</h3>
+      <p>歲末整理與隔年干支／生肖文化指南。</p>
       <ul class="related-list">{annual_lis}</ul>
-      <p class="meta">相關常青文</p>
+      <p class="meta">相關文章</p>
       <ul class="related-list">
         <li><a href="what-is-liunian.html">流年是什麼？</a></li>
         <li><a href="yearly-liunian-need.html">每年都需要看流年嗎？</a></li>
@@ -131,17 +130,15 @@ def update_knowledge_index(evergreen: list[dict], annual: list[dict]) -> None:
             f'''<article class="category-card" id="{cat}">
       <h3>{cat}</h3>
       <p>{desc}</p>
-      <p class="meta">常青文章（Phase 2A）</p>
       <ul class="related-list">{art_lis}</ul>
-      <p class="meta">延伸閱讀（原 guides，網址不變）</p>
+      <p class="meta">延伸閱讀</p>
       <ul class="related-list">{guide_lis}</ul>
     </article>'''
         )
 
     body_main = f"""      <nav class="breadcrumb" aria-label="麵包屑"><a href="../index.html">首頁</a> <span class="sep">/</span> <span aria-current="page">姓名學知識</span></nav>
       <h1>姓名學知識</h1>
-<p class="lead">系統整理命名相關知識：年度專題、六大常青分類、原有 guides 延伸閱讀。舊 guides 網址維持有效。</p>
-<p class="hub-note">本區為知識入口；原 <a href="../guides/index.html">/guides/</a> 文章完整保留。年度專題具時效性，與常青文分開列出。</p>
+<p class="lead">系統整理命名相關知識：年度專題與六大分類文章。</p>
 <div class="category-grid">
 {"".join(cards)}
 </div>
@@ -164,7 +161,7 @@ def update_knowledge_index(evergreen: list[dict], annual: list[dict]) -> None:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>姓名學知識｜新生兒命名・五行八字・改名・流年｜名序</title>
-  <meta name="description" content="名序姓名學知識庫：年度專題、六大分類與命名知識文章，並保留原 guides 延伸閱讀。" />
+  <meta name="description" content="名序姓名學知識庫：年度專題與六大分類命名知識文章。" />
   <meta name="keywords" content="姓名學知識,年度專題,新生兒命名知識,五行八字,成人改名,流年命理,文字音韻,名序" />
   <meta name="author" content="名序" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
@@ -175,7 +172,7 @@ def update_knowledge_index(evergreen: list[dict], annual: list[dict]) -> None:
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="名序" />
   <meta property="og:title" content="姓名學知識｜新生兒命名・五行八字・改名・流年｜名序" />
-  <meta property="og:description" content="名序姓名學知識庫：年度專題、六大分類與命名知識文章，並保留原 guides 延伸閱讀。" />
+  <meta property="og:description" content="名序姓名學知識庫：年度專題與六大分類命名知識文章。" />
   <meta property="og:url" content="{BASE}/knowledge/index.html" />
   <meta property="og:image" content="{BASE}/assets/logo.png" />
   <meta name="twitter:card" content="summary" />

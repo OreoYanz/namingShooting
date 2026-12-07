@@ -76,82 +76,130 @@
     {
       "date": "20261007",
       "mainTheme": "沐浴開運",
-      "heroId": "",
+      "heroId": "hero_元寶_001",
       "materialIds": [
-        "season_春日嫩芽_001"
+        "season_春日嫩芽_001",
+        "hero_元寶_001",
+        "nature_彩虹_001",
+        "fortune_招財貓_001",
+        "season_四季樹_001",
+        "plant_菊花_001",
+        "plant_薔薇_001"
       ],
-      "recordedAt": "2026-10-05T11:00:39",
+      "recordedAt": "2026-10-06T13:39:56",
       "backgroundId": "season_春日嫩芽_001"
     },
     {
       "date": "20261008",
       "mainTheme": "祭祀開運",
-      "heroId": "",
+      "heroId": "animal_蜻蜓_001",
       "materialIds": [
-        "nature_薄霧_001"
+        "season_四季日曆_001",
+        "animal_蜻蜓_001",
+        "nature_月亮_001",
+        "fortune_金色聚財流水_001",
+        "season_節氣輪盤_001",
+        "plant_金錢樹_001",
+        "plant_桃花_001"
       ],
-      "recordedAt": "2026-10-05T11:18:51",
-      "backgroundId": "nature_薄霧_001"
+      "recordedAt": "2026-10-06T13:51:16",
+      "backgroundId": "season_四季日曆_001"
     },
     {
       "date": "20261009",
       "mainTheme": "順水流財",
-      "heroId": "",
+      "heroId": "animal_錦鯉_001",
       "materialIds": [
-        "fortune_金色聚寶箱_001"
+        "season_四季日曆_001",
+        "animal_錦鯉_001",
+        "nature_河流_001",
+        "fortune_如意_001",
+        "season_夏日荷葉_001",
+        "plant_四葉草_001",
+        "plant_梅花_001"
       ],
-      "recordedAt": "2026-10-05T11:28:45",
-      "backgroundId": "fortune_金色聚寶箱_001"
+      "recordedAt": "2026-10-06T13:54:13",
+      "backgroundId": "season_四季日曆_001"
     },
     {
       "date": "20261010",
       "mainTheme": "嫁娶開運",
-      "heroId": "",
+      "heroId": "hero_元寶_002",
       "materialIds": [
-        "plant_茉莉花_001"
+        "bg_山水晨曦_001",
+        "hero_元寶_002",
+        "nature_遠山_001",
+        "fortune_財富之門_001",
+        "season_冬日熱茶_001",
+        "plant_葡萄藤_001",
+        "plant_石榴_001"
       ],
-      "recordedAt": "2026-10-05T11:53:16",
-      "backgroundId": "plant_茉莉花_001"
+      "recordedAt": "2026-10-06T14:42:39",
+      "backgroundId": "bg_山水晨曦_001"
     },
     {
       "date": "20261011",
       "mainTheme": "貴人靠近",
-      "heroId": "",
+      "heroId": "animal_龍_001",
       "materialIds": [
-        "nature_雪花_001"
+        "season_四季樹_001",
+        "animal_龍_001",
+        "nature_風_001",
+        "season_秋日微風_001",
+        "season_春雨_001",
+        "plant_水仙_001",
+        "plant_幸福樹_001"
       ],
-      "recordedAt": "2026-10-05T12:32:09",
-      "backgroundId": "nature_雪花_001"
+      "recordedAt": "2026-10-06T14:53:58",
+      "backgroundId": "season_四季樹_001"
     },
     {
       "date": "20261012",
       "mainTheme": "順水流財",
-      "heroId": "",
+      "heroId": "animal_狐狸_001",
       "materialIds": [
-        "nature_流星_001"
+        "bg_竹林清境_001",
+        "animal_狐狸_001",
+        "nature_瀑布_001",
+        "fortune_幸運星_001",
+        "season_冬日暖陽_001",
+        "plant_蘭花_001",
+        "plant_百合_001"
       ],
-      "recordedAt": "2026-10-05T12:35:31",
-      "backgroundId": "nature_流星_001"
+      "recordedAt": "2026-10-06T16:27:00",
+      "backgroundId": "bg_竹林清境_001"
     },
     {
       "date": "20261013",
       "mainTheme": "嫁娶開運",
-      "heroId": "",
+      "heroId": "animal_羊_001",
       "materialIds": [
-        "animal_猴子_001"
+        "season_冬日暖陽_001",
+        "animal_羊_001",
+        "nature_太陽光芒_001",
+        "fortune_金色獎盃_001",
+        "season_秋日落葉_001",
+        "plant_發財樹_001",
+        "plant_荷葉_001"
       ],
-      "recordedAt": "2026-10-05T13:02:53",
-      "backgroundId": "animal_猴子_001"
+      "recordedAt": "2026-10-06T16:37:29",
+      "backgroundId": "season_冬日暖陽_001"
     },
     {
       "date": "20261014",
       "mainTheme": "貴人靠近",
-      "heroId": "",
+      "heroId": "animal_金魚_001",
       "materialIds": [
-        "nature_白雲_001"
+        "bg_春日花園_001",
+        "animal_金魚_001",
+        "nature_雨滴_001",
+        "season_四季風_001",
+        "season_秋日果實_001",
+        "plant_銀杏與金錢草框_001",
+        "plant_楓樹_001"
       ],
-      "recordedAt": "2026-10-05T14:41:49",
-      "backgroundId": "nature_白雲_001"
+      "recordedAt": "2026-10-07T09:37:36",
+      "backgroundId": "bg_春日花園_001"
     },
     {
       "date": "20261015",
@@ -200,68 +248,900 @@
       "backgroundId": "bg_湖畔荷塘_001"
     },
     {
-      "date": "20261020",
-      "mainTheme": "財運",
+      "date": "20261019",
+      "mainTheme": "入殮開運",
       "heroId": "animal_錦鯉_002",
       "materialIds": [
-        "bg_祥雲天空_002",
+        "season_春日嫩芽_001",
         "animal_錦鯉_002",
-        "nature_朝霞_001",
-        "fortune_聚寶盆_001",
+        "nature_光之粒子_001",
+        "fortune_流星_001",
         "season_春燕_001",
-        "plant_銀杏樹_001",
-        "plant_牡丹_001"
+        "plant_水仙_001",
+        "plant_菊花_001"
       ],
-      "recordedAt": "2026-10-05T15:40:13",
-      "backgroundId": "bg_祥雲天空_002"
+      "recordedAt": "2026-10-07T10:01:31",
+      "backgroundId": "season_春日嫩芽_001"
+    },
+    {
+      "date": "20261020",
+      "mainTheme": "嫁娶開運",
+      "heroId": "animal_鳳凰_001",
+      "materialIds": [
+        "bg_星空月夜_001",
+        "animal_鳳凰_001",
+        "nature_星河_001",
+        "fortune_豐收果籃_001",
+        "season_秋日銀杏_001",
+        "plant_蓮葉與稻穗框_001",
+        "plant_松樹_001"
+      ],
+      "recordedAt": "2026-10-07T10:28:17",
+      "backgroundId": "bg_星空月夜_001"
     },
     {
       "date": "20261021",
-      "mainTheme": "事業",
-      "heroId": "animal_鳳凰_001",
+      "mainTheme": "祭祀開運",
+      "heroId": "animal_招財貓_001",
       "materialIds": [
-        "bg_錦鯉蓮池全景_001",
-        "animal_鳳凰_001",
-        "nature_流光_001",
-        "career_燈塔_001",
-        "season_秋日落葉_001",
-        "plant_紫藤_001",
-        "plant_向日葵_001"
+        "season_秋日果實_001",
+        "animal_招財貓_001",
+        "nature_雨後陽光_001",
+        "fortune_金色獎盃_001",
+        "season_夏日海浪_001",
+        "plant_牡丹_001",
+        "plant_幸福樹_001"
       ],
-      "recordedAt": "2026-10-05T15:42:23",
-      "backgroundId": "bg_錦鯉蓮池全景_001"
+      "recordedAt": "2026-10-07T11:29:39",
+      "backgroundId": "season_秋日果實_001"
     },
     {
       "date": "20261022",
-      "mainTheme": "愛情",
-      "heroId": "animal_金魚_001",
+      "mainTheme": "順水流財",
+      "heroId": "animal_貓_001",
       "materialIds": [
-        "bg_錦鯉蓮池全景_003",
-        "animal_金魚_001",
-        "nature_太陽光芒_001",
-        "love_桃花_001",
-        "season_秋日微風_001",
-        "plant_蓮葉與稻穗框_001",
-        "plant_楓樹_001"
+        "bg_星空月夜_001",
+        "animal_貓_001",
+        "nature_雷電_001",
+        "fortune_聚寶盆_001",
+        "season_秋日落葉_001",
+        "plant_石榴_001",
+        "plant_蓮葉與稻穗框_003"
       ],
-      "recordedAt": "2026-10-05T15:44:32",
-      "backgroundId": "bg_錦鯉蓮池全景_003"
+      "recordedAt": "2026-10-07T17:08:30",
+      "backgroundId": "bg_星空月夜_001"
     },
     {
       "date": "20261023",
-      "mainTheme": "綜合",
-      "heroId": "hero_元寶_002",
+      "mainTheme": "嫁娶開運",
+      "heroId": "animal_金魚_001",
       "materialIds": [
-        "bg_星空月夜_001",
-        "hero_元寶_002",
-        "nature_晚霞_001",
-        "season_四季花環_001",
+        "bg_春日花園_001",
+        "animal_金魚_001",
+        "nature_朝霞_001",
+        "fortune_如意_001",
+        "season_冬日松枝_001",
+        "plant_山茶花_001",
+        "plant_蓮花_001"
+      ],
+      "recordedAt": "2026-10-08T12:31:45",
+      "backgroundId": "bg_春日花園_001"
+    },
+    {
+      "date": "20261024",
+      "mainTheme": "祭祀開運",
+      "heroId": "animal_獅子_001",
+      "materialIds": [
+        "season_春日蝴蝶_001",
+        "animal_獅子_001",
+        "nature_瀑布_001",
+        "fortune_招財貓_001",
+        "season_秋日南瓜_001",
+        "plant_荷葉_001",
+        "plant_櫻花_001"
+      ],
+      "recordedAt": "2026-10-08T12:34:07",
+      "backgroundId": "season_春日蝴蝶_001"
+    },
+    {
+      "date": "20261025",
+      "mainTheme": "順水流財",
+      "heroId": "animal_錦鯉_001",
+      "materialIds": [
+        "season_冬日松枝_001",
+        "animal_錦鯉_001",
+        "nature_星星_001",
+        "fortune_金色聚財流水_001",
+        "season_秋日稻穗_001",
+        "plant_發財樹_001",
+        "plant_柳樹_001"
+      ],
+      "recordedAt": "2026-10-08T12:36:02",
+      "backgroundId": "season_冬日松枝_001"
+    },
+    {
+      "date": "20261026",
+      "mainTheme": "嫁娶開運",
+      "heroId": "hero_元寶_001",
+      "materialIds": [
+        "season_夏日荷葉_001",
+        "hero_元寶_001",
+        "nature_湖泊_001",
+        "fortune_金色葡萄_001",
+        "season_秋日楓葉_001",
+        "plant_左右金竹框_001",
+        "plant_梅花_001"
+      ],
+      "recordedAt": "2026-10-08T12:40:05",
+      "backgroundId": "season_夏日荷葉_001"
+    },
+    {
+      "date": "20261027",
+      "mainTheme": "祭祀開運",
+      "heroId": "animal_錦鯉_002",
+      "materialIds": [
+        "bg_奇幻東方仙境_001",
+        "animal_錦鯉_002",
+        "nature_雪花_001",
+        "fortune_金色祥雲_001",
+        "season_春日嫩芽_001",
+        "plant_竹子_001",
+        "plant_桃花_001"
+      ],
+      "recordedAt": "2026-10-08T14:51:21",
+      "backgroundId": "bg_奇幻東方仙境_001"
+    },
+    {
+      "date": "20261028",
+      "mainTheme": "順水流財",
+      "heroId": "animal_龍_001",
+      "materialIds": [
+        "season_秋日南瓜_001",
+        "animal_龍_001",
+        "nature_月亮_001",
+        "fortune_金色鑰匙_001",
+        "season_春雨_001",
+        "plant_葫蘆藤_001",
+        "plant_水仙_001"
+      ],
+      "recordedAt": "2026-11-06T10:56:44",
+      "backgroundId": "season_秋日南瓜_001"
+    },
+    {
+      "date": "20261029",
+      "mainTheme": "納採開運",
+      "heroId": "animal_狐狸_001",
+      "materialIds": [
+        "bg_奇幻東方仙境_001",
+        "animal_狐狸_001",
+        "nature_太陽_001",
+        "fortune_豐收稻穗_001",
+        "season_夏日海浪_001",
+        "plant_松樹_001",
+        "plant_向日葵_001"
+      ],
+      "recordedAt": "2026-11-06T11:00:59",
+      "backgroundId": "bg_奇幻東方仙境_001"
+    },
+    {
+      "date": "20261030",
+      "mainTheme": "祭祀開運",
+      "heroId": "animal_羊_001",
+      "materialIds": [
+        "bg_祥雲天空_002",
+        "animal_羊_001",
+        "nature_太陽光芒_001",
+        "fortune_金色聚寶箱_001",
+        "season_冬日暖陽_001",
+        "plant_葡萄藤_001",
+        "plant_石榴_001"
+      ],
+      "recordedAt": "2026-11-06T11:05:37",
+      "backgroundId": "bg_祥雲天空_002"
+    },
+    {
+      "date": "20261031",
+      "mainTheme": "捕捉開運",
+      "heroId": "animal_大象_001",
+      "materialIds": [
+        "bg_海洋晨曦_001",
+        "animal_大象_001",
+        "nature_彩虹_001",
+        "fortune_聚財金葫蘆_001",
+        "season_節氣輪盤_001",
+        "plant_菊花_001",
+        "plant_茉莉花_001"
+      ],
+      "recordedAt": "2026-11-06T11:08:36",
+      "backgroundId": "bg_海洋晨曦_001"
+    },
+    {
+      "date": "20261101",
+      "mainTheme": "嫁娶開運",
+      "heroId": "animal_金魚_001",
+      "materialIds": [
+        "season_冬日雪景_001",
+        "animal_金魚_001",
+        "nature_雨滴_001",
+        "fortune_元寶_001",
         "season_四季日曆_001",
-        "plant_蘭花_001",
+        "plant_牡丹_001",
+        "plant_蓮葉與稻穗框_001"
+      ],
+      "recordedAt": "2026-11-06T11:10:26",
+      "backgroundId": "season_冬日雪景_001"
+    },
+    {
+      "date": "20261102",
+      "mainTheme": "祭祀開運",
+      "heroId": "animal_錦鯉_001",
+      "materialIds": [
+        "bg_錦鯉蓮池全景_002",
+        "animal_錦鯉_001",
+        "nature_星河_001",
+        "fortune_金色鹿_001",
+        "season_冬日松枝_001",
+        "plant_蓮葉與稻穗框_003",
+        "plant_紫藤_001"
+      ],
+      "recordedAt": "2026-11-06T11:13:03",
+      "backgroundId": "bg_錦鯉蓮池全景_002"
+    },
+    {
+      "date": "20261103",
+      "mainTheme": "訂盟開運",
+      "heroId": "animal_牛_001",
+      "materialIds": [
+        "bg_金色湖畔晨光_001",
+        "animal_牛_001",
+        "nature_祥雲_001",
+        "fortune_如意_001",
+        "season_四季風_001",
+        "plant_銀杏樹_001",
+        "plant_梅花_001"
+      ],
+      "recordedAt": "2026-11-06T12:40:21",
+      "backgroundId": "bg_金色湖畔晨光_001"
+    },
+    {
+      "date": "20261104",
+      "mainTheme": "造車器開運",
+      "heroId": "animal_天鵝_001",
+      "materialIds": [
+        "season_春日蝴蝶_001",
+        "animal_天鵝_001",
+        "nature_遠山_001",
+        "fortune_彩虹_001",
+        "season_夏日冰飲_001",
+        "plant_楓樹_001",
+        "plant_金錢樹_001"
+      ],
+      "recordedAt": "2026-11-06T12:42:39",
+      "backgroundId": "season_春日蝴蝶_001"
+    },
+    {
+      "date": "20261105",
+      "mainTheme": "祭祀開運",
+      "heroId": "hero_錦鯉_001",
+      "materialIds": [
+        "bg_錦鯉蓮池全景_002",
+        "hero_錦鯉_001",
+        "nature_楓葉飄落_001",
+        "fortune_寶石寶箱_001",
+        "season_四季花環_001",
+        "plant_薔薇_001",
         "plant_荷葉_001"
       ],
-      "recordedAt": "2026-10-05T15:46:30",
+      "recordedAt": "2026-11-06T12:05:53",
+      "backgroundId": "bg_錦鯉蓮池全景_002"
+    },
+    {
+      "date": "20261106",
+      "mainTheme": "嫁娶開運",
+      "heroId": "hero_元寶_003",
+      "materialIds": [
+        "season_冬日雪景_001",
+        "hero_元寶_003",
+        "nature_流金光粒子_001",
+        "fortune_招財貓_001",
+        "season_秋日果實_001",
+        "plant_枇杷樹_001",
+        "plant_松樹_001"
+      ],
+      "recordedAt": "2026-11-06T10:11:28",
+      "backgroundId": "season_冬日雪景_001"
+    },
+    {
+      "date": "20261107",
+      "mainTheme": "解除開運",
+      "heroId": "animal_鳳凰_001",
+      "materialIds": [
+        "season_四季樹_001",
+        "animal_鳳凰_001",
+        "nature_流光_001",
+        "fortune_金色皇冠_001",
+        "season_四季流光_001",
+        "plant_牡丹_001",
+        "plant_楓樹_001"
+      ],
+      "recordedAt": "2026-11-06T11:02:56",
+      "backgroundId": "season_四季樹_001"
+    },
+    {
+      "date": "20261108",
+      "mainTheme": "安牀開運",
+      "heroId": "hero_元寶_002",
+      "materialIds": [
+        "bg_秋日楓林_001",
+        "hero_元寶_002",
+        "nature_晚霞_001",
+        "fortune_豐收稻穗_001",
+        "season_冬日熱茶_001",
+        "plant_桂花_001",
+        "plant_石榴_001"
+      ],
+      "recordedAt": "2026-11-06T11:06:07",
+      "backgroundId": "bg_秋日楓林_001"
+    },
+    {
+      "date": "20261109",
+      "mainTheme": "祭祀開運",
+      "heroId": "love_天鵝_001",
+      "materialIds": [
+        "season_四季風_001",
+        "love_天鵝_001",
+        "nature_水波_001",
+        "fortune_流星_001",
+        "season_夏日冰飲_001",
+        "plant_葡萄藤_001",
+        "plant_山茶花_001"
+      ],
+      "recordedAt": "2026-11-06T11:08:35",
+      "backgroundId": "season_四季風_001"
+    },
+    {
+      "date": "20261110",
+      "mainTheme": "嫁娶開運",
+      "heroId": "animal_錦鯉_001",
+      "materialIds": [
+        "bg_奇幻東方仙境_001",
+        "animal_錦鯉_001",
+        "nature_星星_001",
+        "fortune_金元寶樹_001",
+        "season_四季日曆_001",
+        "plant_左右金竹框_001",
+        "plant_蓮葉與稻穗框_003"
+      ],
+      "recordedAt": "2026-11-10T08:41:19",
+      "backgroundId": "bg_奇幻東方仙境_001"
+    },
+    {
+      "date": "20261111",
+      "mainTheme": "開光開運",
+      "heroId": "animal_錦鯉_002",
+      "materialIds": [
+        "season_春日花瓣_001",
+        "animal_錦鯉_002",
+        "nature_光之粒子_001",
+        "fortune_金元寶樹_001",
+        "season_冬日霜花_001",
+        "plant_葫蘆藤_001",
+        "plant_薔薇_001"
+      ],
+      "recordedAt": "2026-11-06T11:13:16",
+      "backgroundId": "season_春日花瓣_001"
+    },
+    {
+      "date": "20261112",
+      "mainTheme": "順水流財",
+      "heroId": "animal_招財貓_001",
+      "materialIds": [
+        "season_四季樹_001",
+        "animal_招財貓_001",
+        "nature_太陽光芒_001",
+        "fortune_聚財金葫蘆_001",
+        "season_春日蝴蝶_001",
+        "plant_荷葉_001",
+        "plant_左右金竹框_001"
+      ],
+      "recordedAt": "2026-11-06T11:15:57",
+      "backgroundId": "season_四季樹_001"
+    },
+    {
+      "date": "20261113",
+      "mainTheme": "嫁娶開運",
+      "heroId": "animal_貓_001",
+      "materialIds": [
+        "season_四季日曆_001",
+        "animal_貓_001",
+        "nature_河流_001",
+        "fortune_金色白鶴_001",
+        "season_節氣輪盤_001",
+        "plant_銀杏與金錢草框_001",
+        "plant_柿子樹_001"
+      ],
+      "recordedAt": "2026-11-09T14:38:01",
+      "backgroundId": "season_四季日曆_001"
+    },
+    {
+      "date": "20261114",
+      "mainTheme": "祭祀開運",
+      "heroId": "animal_牛_001",
+      "materialIds": [
+        "season_秋日銀杏_001",
+        "animal_牛_001",
+        "nature_祥雲_001",
+        "fortune_財富之門_001",
+        "season_春雨_001",
+        "plant_桃花_001",
+        "plant_松樹_001"
+      ],
+      "recordedAt": "2026-11-09T14:39:53",
+      "backgroundId": "season_秋日銀杏_001"
+    },
+    {
+      "date": "20261115",
+      "mainTheme": "破屋開運",
+      "heroId": "animal_鳳凰_001",
+      "materialIds": [
+        "bg_錦鯉蓮池全景_003",
+        "animal_鳳凰_001",
+        "nature_雨後陽光_001",
+        "fortune_金色祥雲_001",
+        "season_夏日螢火蟲_001",
+        "plant_牡丹_001",
+        "plant_金錢樹_001"
+      ],
+      "recordedAt": "2026-11-09T14:41:02",
+      "backgroundId": "bg_錦鯉蓮池全景_003"
+    },
+    {
+      "date": "20261116",
+      "mainTheme": "納採開運",
+      "heroId": "animal_獅子_001",
+      "materialIds": [
+        "bg_竹林清境_001",
+        "animal_獅子_001",
+        "nature_遠山_001",
+        "fortune_彩虹_001",
+        "season_冬日暖陽_001",
+        "plant_四葉草_001",
+        "plant_幸福樹_001"
+      ],
+      "recordedAt": "2026-11-10T08:42:24",
+      "backgroundId": "bg_竹林清境_001"
+    },
+    {
+      "date": "20261117",
+      "mainTheme": "祭祀開運",
+      "heroId": "animal_烏龜_001",
+      "materialIds": [
+        "season_春日蝴蝶_001",
+        "animal_烏龜_001",
+        "nature_薄霧_001",
+        "fortune_招財貓_001",
+        "season_秋日微風_001",
+        "plant_石榴_001",
+        "plant_百合_001"
+      ],
+      "recordedAt": "2026-11-11T08:41:00",
+      "backgroundId": "season_春日蝴蝶_001"
+    },
+    {
+      "date": "20261118",
+      "mainTheme": "沐浴開運",
+      "heroId": "animal_蜻蜓_001",
+      "materialIds": [
+        "season_四季流光_001",
+        "animal_蜻蜓_001",
+        "nature_花瓣飛舞_001",
+        "fortune_寶石寶箱_001",
+        "season_冬日雪花_001",
+        "plant_蓮葉與稻穗框_003",
+        "plant_葡萄藤_001"
+      ],
+      "recordedAt": "2026-11-12T08:41:01",
+      "backgroundId": "season_四季流光_001"
+    },
+    {
+      "date": "20261119",
+      "mainTheme": "嫁娶開運",
+      "heroId": "hero_元寶_002",
+      "materialIds": [
+        "bg_金色湖畔晨光_001",
+        "hero_元寶_002",
+        "nature_海浪_001",
+        "fortune_金色蝴蝶_001",
+        "season_冬日霜花_001",
+        "plant_梅花_001",
+        "plant_紫藤_001"
+      ],
+      "recordedAt": "2026-11-16T08:41:23",
+      "backgroundId": "bg_金色湖畔晨光_001"
+    },
+    {
+      "date": "20261120",
+      "mainTheme": "合帳開運",
+      "heroId": "animal_金魚_001",
+      "materialIds": [
+        "bg_星空月夜_001",
+        "animal_金魚_001",
+        "nature_水波_001",
+        "fortune_豐收果籃_001",
+        "season_夏日冰飲_001",
+        "plant_銀杏樹_001",
+        "plant_茉莉花_001"
+      ],
+      "recordedAt": "2026-11-16T08:42:47",
       "backgroundId": "bg_星空月夜_001"
+    },
+    {
+      "date": "20261121",
+      "mainTheme": "解除開運",
+      "heroId": "animal_招財貓_001",
+      "materialIds": [
+        "bg_金色湖畔晨光_001",
+        "animal_招財貓_001",
+        "nature_月亮_001",
+        "fortune_聚寶盆_001",
+        "season_春燕_001",
+        "plant_竹子_001",
+        "plant_柳樹_001"
+      ],
+      "recordedAt": "2026-11-16T08:43:56",
+      "backgroundId": "bg_金色湖畔晨光_001"
+    },
+    {
+      "date": "20261122",
+      "mainTheme": "納採開運",
+      "heroId": "animal_牛_001",
+      "materialIds": [
+        "season_四季流光_001",
+        "animal_牛_001",
+        "nature_太陽_001",
+        "fortune_金幣_001",
+        "season_秋日果實_001",
+        "plant_桂花_001",
+        "plant_枇杷樹_001"
+      ],
+      "recordedAt": "2026-11-16T08:44:56",
+      "backgroundId": "season_四季流光_001"
+    },
+    {
+      "date": "20261123",
+      "mainTheme": "祭祀開運",
+      "heroId": "animal_狗_001",
+      "materialIds": [
+        "bg_山水晨曦_001",
+        "animal_狗_001",
+        "nature_太陽光芒_001",
+        "fortune_金色鑰匙_001",
+        "season_四季彩蝶_001",
+        "plant_蓮葉與稻穗框_001",
+        "plant_菊花_001"
+      ],
+      "recordedAt": "2026-11-17T08:41:38",
+      "backgroundId": "bg_山水晨曦_001"
+    },
+    {
+      "date": "20261124",
+      "mainTheme": "出行開運",
+      "heroId": "animal_老虎_001",
+      "materialIds": [
+        "bg_星空月夜_001",
+        "animal_老虎_001",
+        "nature_雨後陽光_001",
+        "fortune_福袋_001",
+        "season_秋日南瓜_001",
+        "plant_柿子樹_001",
+        "plant_桃花_001"
+      ],
+      "recordedAt": "2026-11-18T08:41:13",
+      "backgroundId": "bg_星空月夜_001"
+    },
+    {
+      "date": "20261125",
+      "mainTheme": "嫁娶開運",
+      "heroId": "animal_錦鯉_002",
+      "materialIds": [
+        "season_秋日微風_001",
+        "animal_錦鯉_002",
+        "nature_雪花_001",
+        "fortune_四葉幸運草_001",
+        "season_節氣輪盤_001",
+        "plant_百合_001",
+        "plant_薔薇_001"
+      ],
+      "recordedAt": "2026-11-19T08:41:05",
+      "backgroundId": "season_秋日微風_001"
+    },
+    {
+      "date": "20261126",
+      "mainTheme": "順水流財",
+      "heroId": "hero_錦鯉_001",
+      "materialIds": [
+        "season_秋日落葉_001",
+        "hero_錦鯉_001",
+        "nature_海面_001",
+        "fortune_寶石寶箱_001",
+        "season_四季日曆_001",
+        "plant_向日葵_001",
+        "plant_蓮葉與稻穗框_003"
+      ],
+      "recordedAt": "2026-11-20T08:40:55",
+      "backgroundId": "season_秋日落葉_001"
+    },
+    {
+      "date": "20261127",
+      "mainTheme": "祭祀開運",
+      "heroId": "hero_元寶_002",
+      "materialIds": [
+        "season_春燕_001",
+        "hero_元寶_002",
+        "nature_星河_001",
+        "fortune_元寶_001",
+        "season_冬日霜花_001",
+        "plant_金錢樹_001",
+        "plant_蓮花_001"
+      ],
+      "recordedAt": "2026-11-23T08:41:31",
+      "backgroundId": "season_春燕_001"
+    },
+    {
+      "date": "20261128",
+      "mainTheme": "貴人靠近",
+      "heroId": "animal_蜻蜓_001",
+      "materialIds": [
+        "bg_奇幻東方仙境_001",
+        "animal_蜻蜓_001",
+        "nature_花瓣飛舞_001",
+        "season_夏日陽光_001",
+        "season_冬日雪景_001",
+        "plant_左右金竹框_001",
+        "plant_荷葉_001"
+      ],
+      "recordedAt": "2026-11-23T08:43:07",
+      "backgroundId": "bg_奇幻東方仙境_001"
+    },
+    {
+      "date": "20261129",
+      "mainTheme": "訂盟開運",
+      "heroId": "animal_大象_001",
+      "materialIds": [
+        "bg_秋日楓林_001",
+        "animal_大象_001",
+        "nature_薄霧_001",
+        "fortune_紅包_001",
+        "season_夏日荷葉_001",
+        "plant_松樹_001",
+        "plant_葡萄藤_001"
+      ],
+      "recordedAt": "2026-11-23T08:44:35",
+      "backgroundId": "bg_秋日楓林_001"
+    },
+    {
+      "date": "20261130",
+      "mainTheme": "祭祀開運",
+      "heroId": "animal_招財貓_001",
+      "materialIds": [
+        "season_冬日雪景_001",
+        "animal_招財貓_001",
+        "nature_朝霞_001",
+        "fortune_金色聚財流水_001",
+        "season_四季樹_001",
+        "plant_山茶花_001",
+        "plant_銀杏與金錢草框_001"
+      ],
+      "recordedAt": "2026-11-24T08:41:03",
+      "backgroundId": "season_冬日雪景_001"
+    },
+    {
+      "date": "20261201",
+      "mainTheme": "開市開運",
+      "heroId": "animal_天鵝_001",
+      "materialIds": [
+        "bg_海洋晨曦_001",
+        "animal_天鵝_001",
+        "nature_瀑布_001",
+        "fortune_招財貓_001",
+        "season_冬日松枝_001",
+        "plant_葫蘆藤_001",
+        "plant_桂花_001"
+      ],
+      "recordedAt": "2026-11-25T08:41:01",
+      "backgroundId": "bg_海洋晨曦_001"
+    },
+    {
+      "date": "20261202",
+      "mainTheme": "順水流財",
+      "heroId": "animal_老虎_001",
+      "materialIds": [
+        "season_秋日楓葉_001",
+        "animal_老虎_001",
+        "nature_遠山_001",
+        "fortune_聚寶盆_001",
+        "season_四季彩蝶_001",
+        "plant_梅花_001",
+        "plant_枇杷樹_001"
+      ],
+      "recordedAt": "2026-11-26T08:41:05",
+      "backgroundId": "season_秋日楓葉_001"
+    },
+    {
+      "date": "20261203",
+      "mainTheme": "祭祀開運",
+      "heroId": "animal_羊_001",
+      "materialIds": [
+        "season_春日蝴蝶_001",
+        "animal_羊_001",
+        "nature_河流_001",
+        "fortune_金色鳳凰_001",
+        "season_秋日微風_001",
+        "plant_桃花_001",
+        "plant_柳樹_001"
+      ],
+      "recordedAt": "2026-11-27T08:41:03",
+      "backgroundId": "season_春日蝴蝶_001"
+    },
+    {
+      "date": "20261204",
+      "mainTheme": "嫁娶開運",
+      "heroId": "animal_錦鯉_001",
+      "materialIds": [
+        "season_節氣輪盤_001",
+        "animal_錦鯉_001",
+        "nature_星星_001",
+        "fortune_金色祥雲_001",
+        "season_冬日雪花_001",
+        "plant_銀杏樹_001",
+        "plant_櫻花_001"
+      ],
+      "recordedAt": "2026-12-04T10:30:09",
+      "backgroundId": "season_節氣輪盤_001"
+    },
+    {
+      "date": "20261205",
+      "mainTheme": "塑繪開運",
+      "heroId": "animal_龍_001",
+      "materialIds": [
+        "bg_秋日豐收田野_001",
+        "animal_龍_001",
+        "nature_流光_001",
+        "fortune_金色鑰匙_001",
+        "season_秋日銀杏_001",
+        "plant_菊花_001",
+        "plant_竹子_001"
+      ],
+      "recordedAt": "2026-12-04T10:31:35",
+      "backgroundId": "bg_秋日豐收田野_001"
+    },
+    {
+      "date": "20261206",
+      "mainTheme": "納採開運",
+      "heroId": "hero_錦鯉_001",
+      "materialIds": [
+        "season_秋日微風_001",
+        "hero_錦鯉_001",
+        "nature_湖泊_001",
+        "fortune_如意_001",
+        "season_冬日熱茶_001",
+        "plant_金錢樹_001",
+        "plant_薔薇_001"
+      ],
+      "recordedAt": "2026-12-04T10:32:53",
+      "backgroundId": "season_秋日微風_001"
+    },
+    {
+      "date": "20261207",
+      "mainTheme": "祭祀開運",
+      "heroId": "hero_元寶_002",
+      "materialIds": [
+        "season_春日花瓣_001",
+        "hero_元寶_002",
+        "nature_白雲_001",
+        "fortune_豐收稻穗_001",
+        "season_秋日落葉_001",
+        "plant_牡丹_001",
+        "plant_楓樹_001"
+      ],
+      "recordedAt": "2026-12-04T10:34:17",
+      "backgroundId": "season_春日花瓣_001"
+    },
+    {
+      "date": "20261208",
+      "mainTheme": "入宅開運",
+      "heroId": "hero_元寶_001",
+      "materialIds": [
+        "season_春日花瓣_001",
+        "hero_元寶_001",
+        "nature_流金光粒子_001",
+        "fortune_元寶_001",
+        "season_春日嫩芽_001",
+        "plant_向日葵_001",
+        "plant_百合_001"
+      ],
+      "recordedAt": "2026-12-04T10:35:43",
+      "backgroundId": "season_春日花瓣_001"
+    },
+    {
+      "date": "20261209",
+      "mainTheme": "順水流財",
+      "heroId": "animal_獅子_001",
+      "materialIds": [
+        "season_秋日落葉_001",
+        "animal_獅子_001",
+        "nature_太陽光芒_001",
+        "fortune_金色皇冠_001",
+        "season_秋日稻穗_001",
+        "plant_葡萄藤_001",
+        "plant_石榴_001"
+      ],
+      "recordedAt": "2026-12-04T10:37:07",
+      "backgroundId": "season_秋日落葉_001"
+    },
+    {
+      "date": "20261210",
+      "mainTheme": "破屋開運",
+      "heroId": "animal_金魚_001",
+      "materialIds": [
+        "bg_春日花園_001",
+        "animal_金魚_001",
+        "nature_雨滴_001",
+        "fortune_金色白鶴_001",
+        "season_夏日荷葉_001",
+        "plant_荷葉_001",
+        "plant_幸福樹_001"
+      ],
+      "recordedAt": "2026-12-04T10:38:37",
+      "backgroundId": "bg_春日花園_001"
+    },
+    {
+      "date": "20261211",
+      "mainTheme": "安牀開運",
+      "heroId": "animal_鳳凰_001",
+      "materialIds": [
+        "bg_秋日楓林_001",
+        "animal_鳳凰_001",
+        "nature_月亮_001",
+        "fortune_四葉幸運草_001",
+        "season_春燕_001",
+        "plant_蓮葉與稻穗框_003",
+        "plant_柿子樹_001"
+      ],
+      "recordedAt": "2026-12-07T08:41:35",
+      "backgroundId": "bg_秋日楓林_001"
+    },
+    {
+      "date": "20261212",
+      "mainTheme": "解除開運",
+      "heroId": "animal_錦鯉_001",
+      "materialIds": [
+        "bg_金色晨光_001",
+        "animal_錦鯉_001",
+        "nature_星河_001",
+        "fortune_福袋_001",
+        "season_節氣輪盤_001",
+        "plant_發財樹_001",
+        "plant_柳樹_001"
+      ],
+      "recordedAt": "2026-12-07T08:43:06",
+      "backgroundId": "bg_金色晨光_001"
+    },
+    {
+      "date": "20261213",
+      "mainTheme": "祭祀開運",
+      "heroId": "hero_元寶_003",
+      "materialIds": [
+        "bg_湖畔荷塘_001",
+        "hero_元寶_003",
+        "nature_雪花_001",
+        "fortune_金色聚財流水_001",
+        "season_冬日雪景_001",
+        "plant_葫蘆藤_001",
+        "plant_茉莉花_001"
+      ],
+      "recordedAt": "2026-12-07T08:44:46",
+      "backgroundId": "bg_湖畔荷塘_001"
     }
   ]
 }

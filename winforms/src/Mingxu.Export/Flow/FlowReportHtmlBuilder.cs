@@ -102,10 +102,12 @@ namespace Mingxu.Export.Flow
                 sb.AppendLine(BuildDimGradeGrid(p));
             }
             sb.AppendLine("<h2>三才五格</h2>");
-            // compact 示意圖較矮；判讀放右側色塊，不再另開區塊
-            var wugeSide = (isNaming && data.Naming != null)
-                ? StripNamingScores(data.Naming.WugeReading)
-                : null;
+            // 示意圖在上、判讀色塊在下（新生兒／改名／流年相同）
+            string wugeSide = null;
+            if (isNaming && data.Naming != null && !string.IsNullOrWhiteSpace(data.Naming.WugeReading))
+                wugeSide = StripNamingScores(data.Naming.WugeReading);
+            else if (!string.IsNullOrWhiteSpace(data.WugeReading))
+                wugeSide = StripNamingScores(data.WugeReading);
             sb.AppendLine(BuildWugeBoard(p.Wuge, compact: true, sideReading: wugeSide));
             sb.AppendLine("</section>");
 
@@ -889,9 +891,9 @@ body {
   gap: 2mm;
 }
 .profile-page .wuge-svg--compact {
-  max-width: 70%;
+  max-width: 48%;
   flex: 0 0 auto;
-  width: 70% !important;
+  width: 48% !important;
   margin: 0 auto;
   display: block;
 }
@@ -1559,87 +1561,111 @@ table.compact th { color: #6a635a; font-weight: 600; background: #f7f5f1; }
   margin: 0 2mm 0 0;
   display: inline;
 }
-.rename-dir-card {
-  margin: 2mm 0 4mm;
-  padding: 3.5mm 4mm;
-  border-radius: 5px;
-  border: 1px solid #e2ddd4;
-  background: linear-gradient(135deg, #f7f1e6 0%, #fffdf8 100%);
-  border-left: 3px solid #8b6914;
-  page-break-inside: avoid;
-}
 .rename-dir-block {
-  margin: 2mm 0 4mm;
+  margin: 2mm 0 3.5mm;
   page-break-inside: avoid;
-}
-.rename-dir-heading {
-  font-size: 10pt;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #8b6914;
-  margin-bottom: 2mm;
 }
 .rename-reason-line {
   font-size: 9pt;
   color: #5a534a;
-  margin-bottom: 2.5mm;
+  margin-bottom: 2mm;
 }
-.rename-dir-row {
+.rename-select-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 2.5mm;
-  margin-bottom: 3mm;
-}
-.rename-dir-chip {
-  flex: 1 1 0;
-  min-width: 28mm;
-  text-align: center;
-  padding: 3mm 2.5mm;
-  border-radius: 5px;
-  border: 1px solid #e2ddd4;
-  background: linear-gradient(160deg, #f7f1e6 0%, #fffdf8 100%);
-  border-top: 3px solid #8b6914;
-  font-size: 10pt;
-  font-weight: 600;
-  color: #2a2622;
-  letter-spacing: 0.06em;
-}
-.rename-dir-chip--muted {
-  font-weight: 500;
-  color: #8a8378;
-  border-top-color: #c4b8a5;
-}
-.rename-focus-row {
-  display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 2mm 3mm;
-  padding: 2.5mm 3mm;
-  border-radius: 5px;
-  background: #f3f7f8;
-  border: 1px solid #d9e3e6;
+  gap: 2mm 2.5mm;
 }
-.rename-focus-label {
-  font-size: 9pt;
-  font-weight: 700;
+.rename-pill {
+  display: inline-block;
+  padding: 1.8mm 4mm;
+  border-radius: 999px;
+  font-size: 9.5pt;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  border: 1px solid transparent;
+}
+.rename-pill--dir {
+  background: #f7f1e6;
+  border-color: #e2d4bc;
+  color: #6b4f1a;
+}
+.rename-pill--focus {
+  background: #eef5f7;
+  border-color: #c5d4d8;
   color: #1f4e5f;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
 }
-.rename-focus-chips {
-  display: flex;
-  flex-wrap: wrap;
+.rename-pill--muted {
+  background: #f3f1ec;
+  border-color: #e2ddd4;
+  color: #8a8378;
+  font-weight: 500;
+}
+.rename-pill-plus {
+  color: #8a8378;
+  font-size: 12pt;
+  font-weight: 600;
+  padding: 0 0.5mm;
+  line-height: 1;
+}
+.rename-card-section {
+  margin: 0 0 3.5mm;
+  page-break-inside: avoid;
+}
+.rename-card-heading {
+  font-size: 10pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #2f3e46;
+  margin: 0 0 2mm;
+}
+.rename-card-grid {
+  display: grid;
   gap: 2mm;
 }
-.rename-focus-chip {
-  display: inline-block;
-  padding: 1.2mm 3mm;
-  border-radius: 3px;
-  background: #fff;
-  border: 1px solid #c5d4d8;
-  font-size: 9pt;
-  color: #2f3e46;
+.rename-card-grid--eval { grid-template-columns: 1fr 1fr; }
+.rename-card-grid--dims { grid-template-columns: repeat(4, 1fr); }
+.rename-card-grid--change { grid-template-columns: 1fr 1fr; }
+.rename-card-grid--reason { grid-template-columns: 1fr 1fr; }
+.rename-fact-card {
+  border-radius: 6px;
+  border: 1px solid #e2ddd4;
+  padding: 2.2mm 2.5mm;
+  background: #faf8f4;
+  page-break-inside: avoid;
+}
+.rename-fact-card--eval { background: #f7f5f1; }
+.rename-fact-card--dim { text-align: center; }
+.rename-fact-card--up { background: #f3f8f4; border-color: #c5ddd0; }
+.rename-fact-card--down { background: #faf4f2; border-color: #e5cfc8; }
+.rename-fact-card--flat { background: #f7f5f1; }
+.rename-fact-card--reason { background: #eef5f7; border-color: #d0dde2; }
+.rename-fact-card .rf-k {
+  font-size: 8pt;
+  font-weight: 700;
+  color: #8a8378;
+  letter-spacing: 0.08em;
+  margin-bottom: 1mm;
+}
+.rename-fact-card--up .rf-k { color: #2e7d4f; }
+.rename-fact-card--down .rf-k { color: #9b2c2c; }
+.rename-fact-card--reason .rf-k { color: #1f4e5f; }
+.rename-fact-card .rf-v {
+  font-size: 10pt;
   font-weight: 600;
+  color: #1f4e5f;
+  line-height: 1.35;
+}
+.rename-fact-card .rf-arrow {
+  margin: 0 1.2mm;
+  color: #8a8378;
+  font-weight: 500;
+}
+.rename-fact-card .rf-body {
+  font-size: 9pt;
+  color: #2a2622;
+  line-height: 1.4;
 }
 .rename-vs-grid {
   display: grid;
@@ -2365,20 +2391,13 @@ table.compact th { color: #6a635a; font-weight: 600; background: #f7f5f1; }
             var sb = new StringBuilder();
             sb.AppendLine("<h2>專業改名 － 前後比較</h2>");
 
-            // 1) 原名診斷（去分數、三才五格段、改名焦點、數字標號）
-            if (!string.IsNullOrWhiteSpace(naming.OriginalEval))
-            {
-                sb.AppendLine("<div class=\"rename-note-card rename-note-card--eval\">");
-                sb.AppendLine("<div class=\"rn-title\">原名診斷</div>");
-                sb.Append("<div class=\"rn-body\">")
-                    .Append(Nl(StripNumericLabels(StripDiagnosisScores(naming.OriginalEval))))
-                    .AppendLine("</div></div>");
-            }
-
-            // 2) 改名方向：個別字卡同一 row；其後生活關注
+            // 1) 改名方向＋生活關注：同一 row 圓角字卡
             sb.AppendLine(BuildRenameDirectionRow(naming));
 
-            // 3) 原名／新名三才五格字卡
+            // 2) 原名診斷 → 字卡
+            sb.AppendLine(BuildRenameEvalCards(naming.OriginalEval));
+
+            // 3) 原名／新名三才五格
             var cmp = naming.Compare;
             var oldName = !string.IsNullOrWhiteSpace(naming.OriginalName)
                 ? naming.OriginalName
@@ -2399,27 +2418,8 @@ table.compact th { color: #6a635a; font-weight: 600; background: #f7f5f1; }
             AppendRenameWugeCard(sb, "new", "新名", newName, newWuge);
             sb.AppendLine("</div>");
 
-            // 建議理由（結論不顯示；去數字標號）
-            if (cmp != null && !string.IsNullOrWhiteSpace(cmp.RecommendReason))
-            {
-                sb.AppendLine("<div class=\"rename-note-grid\">");
-                sb.AppendLine("<div class=\"rename-note-card rename-note-card--reason rename-note-card--span2\">");
-                sb.AppendLine("<div class=\"rn-title\">建議理由</div>");
-                sb.Append("<div class=\"rn-body\">")
-                    .Append(Nl(StripNumericLabels(StripRecommendHeader(cmp.RecommendReason))))
-                    .AppendLine("</div></div>");
-                sb.AppendLine("</div>");
-            }
-            else if (!string.IsNullOrWhiteSpace(naming.ComparisonText))
-            {
-                sb.AppendLine("<div class=\"rename-note-grid\">");
-                sb.AppendLine("<div class=\"rename-note-card rename-note-card--reason rename-note-card--span2\">");
-                sb.AppendLine("<div class=\"rn-title\">原名／新名比較</div>");
-                sb.Append("<div class=\"rn-body\">")
-                    .Append(Nl(StripNumericLabels(naming.ComparisonText)))
-                    .AppendLine("</div></div>");
-                sb.AppendLine("</div>");
-            }
+            // 4) 原名／新名比較結果＋建議理由 → 字卡
+            sb.AppendLine(BuildRenameResultCards(cmp, naming.ComparisonText));
 
             var hasMeta = !string.IsNullOrWhiteSpace(naming.CharAnalysis)
                 || !string.IsNullOrWhiteSpace(naming.Combo)
@@ -2433,11 +2433,11 @@ table.compact th { color: #6a635a; font-weight: 600; background: #f7f5f1; }
             return sb.ToString();
         }
 
+        /// <summary>改名方向＋生活關注：同一 row，圓角字卡。</summary>
         private static string BuildRenameDirectionRow(FlowNamingCopy naming)
         {
             var dirs = naming.DirectionItems ?? new List<string>();
             var focus = naming.FocusItems ?? new List<string>();
-            // 備援：從 DirectionsText 解析
             if (dirs.Count == 0 && !string.IsNullOrWhiteSpace(naming.DirectionsText))
                 dirs = ParseDirectionsFromText(naming.DirectionsText);
             if (focus.Count == 0 && !string.IsNullOrWhiteSpace(naming.DirectionsText))
@@ -2448,38 +2448,234 @@ table.compact th { color: #6a635a; font-weight: 600; background: #f7f5f1; }
 
             var sb = new StringBuilder();
             sb.AppendLine("<div class=\"rename-dir-block\">");
-            sb.AppendLine("<div class=\"rename-dir-heading\">改名方向</div>");
             if (!string.IsNullOrWhiteSpace(naming.RenameReason))
             {
                 sb.Append("<div class=\"rename-reason-line\">改名原因：")
                     .Append(H(naming.RenameReason.Trim())).AppendLine("</div>");
             }
+            sb.AppendLine("<div class=\"rename-select-row\">");
             if (dirs.Count > 0)
             {
-                sb.AppendLine("<div class=\"rename-dir-row\">");
                 foreach (var d in dirs)
-                {
-                    sb.Append("<div class=\"rename-dir-chip\">").Append(H(d)).AppendLine("</div>");
-                }
-                sb.AppendLine("</div>");
+                    sb.Append("<span class=\"rename-pill rename-pill--dir\">").Append(H(d)).Append("</span>");
             }
             else
             {
-                sb.AppendLine("<div class=\"rename-dir-row\">");
-                sb.AppendLine("<div class=\"rename-dir-chip rename-dir-chip--muted\">未勾選改善方向</div>");
-                sb.AppendLine("</div>");
+                sb.Append("<span class=\"rename-pill rename-pill--muted\">未勾選改名方向</span>");
             }
             if (focus.Count > 0)
             {
-                sb.AppendLine("<div class=\"rename-focus-row\">");
-                sb.AppendLine("<div class=\"rename-focus-label\">生活關注</div>");
-                sb.AppendLine("<div class=\"rename-focus-chips\">");
+                sb.Append("<span class=\"rename-pill-plus\" aria-hidden=\"true\">+</span>");
                 foreach (var f in focus)
-                    sb.Append("<span class=\"rename-focus-chip\">").Append(H(f)).AppendLine("</span>");
-                sb.AppendLine("</div></div>");
+                    sb.Append("<span class=\"rename-pill rename-pill--focus\">").Append(H(f)).Append("</span>");
+            }
+            sb.AppendLine("</div></div>");
+            return sb.ToString();
+        }
+
+        /// <summary>原名診斷改為字卡列。</summary>
+        private static string BuildRenameEvalCards(string originalEval)
+        {
+            if (string.IsNullOrWhiteSpace(originalEval)) return "";
+            var cleaned = StripNumericLabels(StripDiagnosisScores(originalEval));
+            var lines = cleaned.Replace("\r\n", "\n").Split('\n')
+                .Select(x => x.Trim())
+                .Where(x => x.Length > 0)
+                .Where(x => !x.StartsWith("原名", StringComparison.Ordinal) || x.Length > 8)
+                .Take(8)
+                .ToList();
+            if (lines.Count == 0) return "";
+
+            var sb = new StringBuilder();
+            sb.AppendLine("<div class=\"rename-card-section\">");
+            sb.AppendLine("<div class=\"rename-card-heading\">原名診斷</div>");
+            sb.AppendLine("<div class=\"rename-card-grid rename-card-grid--eval\">");
+            foreach (var line in lines)
+            {
+                sb.Append("<div class=\"rename-fact-card rename-fact-card--eval\">");
+                sb.Append("<div class=\"rf-body\">").Append(H(line)).AppendLine("</div></div>");
+            }
+            sb.AppendLine("</div></div>");
+            return sb.ToString();
+        }
+
+        /// <summary>比較結果＋建議理由字卡。</summary>
+        private static string BuildRenameResultCards(RenameComparison cmp, string comparisonTextFallback)
+        {
+            var sb = new StringBuilder();
+            var hasCmp = cmp != null;
+            var dimCards = hasCmp ? BuildRenameDimCards(cmp) : "";
+            var changeCards = hasCmp ? BuildRenameChangeCards(cmp) : "";
+            var reasonCards = hasCmp
+                ? BuildRenameReasonCards(cmp.RecommendReason)
+                : BuildRenameReasonCardsFromText(comparisonTextFallback);
+
+            if (string.IsNullOrEmpty(dimCards) && string.IsNullOrEmpty(changeCards)
+                && string.IsNullOrEmpty(reasonCards))
+                return "";
+
+            if (!string.IsNullOrEmpty(dimCards))
+            {
+                sb.AppendLine("<div class=\"rename-card-section\">");
+                sb.AppendLine("<div class=\"rename-card-heading\">原名／新名比較</div>");
+                sb.AppendLine(dimCards);
+                sb.AppendLine("</div>");
+            }
+            if (!string.IsNullOrEmpty(changeCards))
+            {
+                sb.AppendLine("<div class=\"rename-card-section\">");
+                sb.AppendLine("<div class=\"rename-card-heading\">變化摘要</div>");
+                sb.AppendLine(changeCards);
+                sb.AppendLine("</div>");
+            }
+            if (!string.IsNullOrEmpty(reasonCards))
+            {
+                sb.AppendLine("<div class=\"rename-card-section\">");
+                sb.AppendLine("<div class=\"rename-card-heading\">建議理由</div>");
+                sb.AppendLine(reasonCards);
+                sb.AppendLine("</div>");
+            }
+            return sb.ToString();
+        }
+
+        private static string BuildRenameDimCards(RenameComparison cmp)
+        {
+            var rows = new[]
+            {
+                Tuple.Create("命理", cmp.BaziOld, cmp.BaziNew, cmp.BaziDelta),
+                Tuple.Create("五行", cmp.WuxingOld, cmp.WuxingNew, cmp.WuxingDelta),
+                Tuple.Create("五格", cmp.WugeOld, cmp.WugeNew, cmp.WugeDelta),
+                Tuple.Create("音韻", cmp.PhonologyOld, cmp.PhonologyNew, cmp.PhonologyDelta),
+                Tuple.Create("字義", cmp.MeaningOld, cmp.MeaningNew, cmp.MeaningDelta),
+                Tuple.Create("風格", cmp.StyleOld, cmp.StyleNew, cmp.StyleDelta),
+                Tuple.Create("辨識度", cmp.RarityOld, cmp.RarityNew, cmp.RarityDelta),
+                Tuple.Create("整體", cmp.TotalOld, cmp.TotalNew, cmp.TotalDelta),
+            };
+            var sb = new StringBuilder();
+            sb.AppendLine("<div class=\"rename-card-grid rename-card-grid--dims\">");
+            foreach (var r in rows)
+            {
+                var tone = r.Item4 >= 3 ? "up" : r.Item4 <= -3 ? "down" : "flat";
+                sb.Append("<div class=\"rename-fact-card rename-fact-card--dim rename-fact-card--")
+                    .Append(tone).Append("\">");
+                sb.Append("<div class=\"rf-k\">").Append(H(r.Item1)).Append("</div>");
+                sb.Append("<div class=\"rf-v\">")
+                    .Append(H(NameScorer.GradeLabel(r.Item2)))
+                    .Append("<span class=\"rf-arrow\">→</span>")
+                    .Append(H(NameScorer.GradeLabel(r.Item3)))
+                    .AppendLine("</div></div>");
             }
             sb.AppendLine("</div>");
             return sb.ToString();
+        }
+
+        private static string BuildRenameChangeCards(RenameComparison cmp)
+        {
+            var items = new List<Tuple<string, string>>();
+            foreach (var x in cmp.ImprovedItems ?? new List<string>())
+            {
+                var t = StripNumericLabels((x ?? "").Replace("✓", "").Trim());
+                if (t.Length > 0) items.Add(Tuple.Create("up", t));
+            }
+            foreach (var x in cmp.DeclinedItems ?? new List<string>())
+            {
+                var t = StripNumericLabels((x ?? "").Replace("△", "").Trim());
+                if (t.Length > 0) items.Add(Tuple.Create("down", t));
+            }
+            if (items.Count == 0) return "";
+            var sb = new StringBuilder();
+            sb.AppendLine("<div class=\"rename-card-grid rename-card-grid--change\">");
+            foreach (var it in items)
+            {
+                sb.Append("<div class=\"rename-fact-card rename-fact-card--")
+                    .Append(it.Item1).Append("\">");
+                sb.Append("<div class=\"rf-k\">").Append(it.Item1 == "up" ? "提升" : "留意").Append("</div>");
+                sb.Append("<div class=\"rf-body\">").Append(H(it.Item2)).AppendLine("</div></div>");
+            }
+            sb.AppendLine("</div>");
+            return sb.ToString();
+        }
+
+        private static string BuildRenameReasonCards(string recommendReason)
+        {
+            var text = StripRecommendHeader(recommendReason ?? "");
+            if (string.IsNullOrWhiteSpace(text)) return "";
+            var cards = ParseRecommendReasonCards(text);
+            if (cards.Count == 0) return BuildRenameReasonCardsFromText(text);
+            var sb = new StringBuilder();
+            sb.AppendLine("<div class=\"rename-card-grid rename-card-grid--reason\">");
+            foreach (var c in cards)
+            {
+                sb.Append("<div class=\"rename-fact-card rename-fact-card--reason\">");
+                if (!string.IsNullOrWhiteSpace(c.Item1))
+                    sb.Append("<div class=\"rf-k\">").Append(H(c.Item1)).Append("</div>");
+                sb.Append("<div class=\"rf-body\">").Append(H(c.Item2)).AppendLine("</div></div>");
+            }
+            sb.AppendLine("</div>");
+            return sb.ToString();
+        }
+
+        private static string BuildRenameReasonCardsFromText(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text)) return "";
+            var lines = StripNumericLabels(text).Replace("\r\n", "\n").Split('\n')
+                .Select(x => x.Trim())
+                .Where(x => x.Length > 0)
+                .Where(x => !x.StartsWith("【", StringComparison.Ordinal))
+                .Where(x => !x.StartsWith("項目", StringComparison.Ordinal))
+                .Where(x => x.IndexOf('\t') < 0)
+                .Take(8)
+                .ToList();
+            if (lines.Count == 0) return "";
+            var sb = new StringBuilder();
+            sb.AppendLine("<div class=\"rename-card-grid rename-card-grid--reason\">");
+            foreach (var line in lines)
+            {
+                sb.Append("<div class=\"rename-fact-card rename-fact-card--reason\">");
+                sb.Append("<div class=\"rf-body\">").Append(H(line)).AppendLine("</div></div>");
+            }
+            sb.AppendLine("</div>");
+            return sb.ToString();
+        }
+
+        private static List<Tuple<string, string>> ParseRecommendReasonCards(string text)
+        {
+            var list = new List<Tuple<string, string>>();
+            string title = null;
+            var body = new StringBuilder();
+            Action flush = () =>
+            {
+                var b = body.ToString().Trim();
+                if (string.IsNullOrEmpty(b) && string.IsNullOrEmpty(title)) return;
+                list.Add(Tuple.Create(title ?? "", b));
+                title = null;
+                body.Clear();
+            };
+            foreach (var raw in text.Replace("\r\n", "\n").Split('\n'))
+            {
+                var line = StripNumericLabels(raw).Trim();
+                if (line.Length == 0) continue;
+                if (line.StartsWith("與本次勾選", StringComparison.Ordinal))
+                {
+                    flush();
+                    list.Add(Tuple.Create("對應方向", line));
+                    continue;
+                }
+                // ① 命理：／命理：
+                var m = Regex.Match(line, @"^(?:[①②③④⑤⑥⑦⑧⑨\d]+[\.、\s]*)?(.+?)[：:]\s*(.*)$");
+                if (m.Success && m.Groups[1].Value.Length <= 8)
+                {
+                    flush();
+                    title = m.Groups[1].Value.Trim();
+                    if (!string.IsNullOrWhiteSpace(m.Groups[2].Value))
+                        body.Append(m.Groups[2].Value.Trim());
+                    continue;
+                }
+                if (body.Length > 0) body.Append(' ');
+                body.Append(line);
+            }
+            flush();
+            return list.Where(x => !string.IsNullOrWhiteSpace(x.Item2)).Take(8).ToList();
         }
 
         private static List<string> ParseDirectionsFromText(string text)

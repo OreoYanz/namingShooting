@@ -1,4 +1,4 @@
-"""Facebook Page: photo post + Reels."""
+"""Facebook Page: photo post + Reels（可依內容日 00:00 台北排程公開）。"""
 from __future__ import annotations
 
 from pathlib import Path
@@ -6,6 +6,7 @@ from typing import Any, Dict, Optional
 
 from .meta_config import MetaConfig, public_asset_url
 from .meta_http import graph_error_message, request_json
+from .schedule_public import meta_publish_plan
 
 
 def _base(cfg: MetaConfig) -> str:
@@ -17,21 +18,25 @@ def publish_photo(
     *,
     image_url: str,
     caption: str,
+    scheduled_publish_time: Optional[int] = None,
 ) -> Dict[str, Any]:
     if not cfg.page_id or not cfg.page_token:
         return {"ok": False, "error": "缺少 META_PAGE_ID 或 META_PAGE_ACCESS_TOKEN"}
 
     url = f"{_base(cfg)}/{cfg.page_id}/photos"
-    ok, payload, status = request_json(
-        "POST",
-        url,
-        data={
-            "url": image_url,
-            "caption": caption or "",
-            "published": "true",
-            "access_token": cfg.page_token,
-        },
-    )
+    data: Dict[str, Any] = {
+        "url": image_url,
+        "caption": caption or "",
+        "access_token": cfg.page_token,
+    }
+    if scheduled_publish_time:
+        data["published"] = "false"
+        data["scheduled_publish_time"] = str(int(scheduled_publish_time))
+        data["unpublished_content_type"] = "SCHEDULED"
+    else:
+        data["published"] = "true"
+
+    ok, payload, status = request_json("POST", url, data=data)
     if not ok:
         return {
             "ok": False,
@@ -45,6 +50,7 @@ def publish_photo(
         "kind": "photo",
         "id": payload.get("id") or payload.get("post_id"),
         "post_id": payload.get("post_id"),
+        "scheduled_publish_time": scheduled_publish_time,
         "raw": payload,
     }
 
@@ -55,6 +61,7 @@ def publish_reel(
     video_url: str,
     description: str,
     title: Optional[str] = None,
+    scheduled_publish_time: Optional[int] = None,
 ) -> Dict[str, Any]:
     """
     Facebook Reels via video_reels upload session + finish.
@@ -95,7 +102,6 @@ def publish_reel(
         }
 
     # 2) host / file_url upload (Meta pulls from public URL)
-    # Prefer file_url on the upload host when available; else finish with video_url.
     if upload_url:
         ok_up, up_payload, up_status = request_json(
             "POST",
@@ -106,9 +112,7 @@ def publish_reel(
             },
             timeout=300,
         )
-        # Some environments expect header-based rupload; file_url is the simpler path.
         if not ok_up and "error" in (up_payload or {}):
-            # continue to finish — some tokens accept video_state finish with video_url only
             pass
         elif not ok_up:
             return {
@@ -120,18 +124,21 @@ def publish_reel(
                 "raw": up_payload,
             }
 
-    # 3) finish / publish
-    finish_data = {
+    # 3) finish / publish or schedule
+    finish_data: Dict[str, Any] = {
         "upload_phase": "finish",
         "video_id": video_id,
-        "video_state": "PUBLISHED",
         "description": description or "",
         "access_token": cfg.page_token,
+        "video_url": video_url,
     }
     if title:
         finish_data["title"] = title
-    # When file_url upload was skipped/failed, pass video_url for host ingest if supported
-    finish_data["video_url"] = video_url
+    if scheduled_publish_time:
+        finish_data["video_state"] = "SCHEDULED"
+        finish_data["scheduled_publish_time"] = str(int(scheduled_publish_time))
+    else:
+        finish_data["video_state"] = "PUBLISHED"
 
     ok_f, finish, f_status = request_json(
         "POST",
@@ -140,16 +147,22 @@ def publish_reel(
         timeout=300,
     )
     if not ok_f:
-        # Fallback: Page videos endpoint (may land as regular video / reel depending on account)
+        # Fallback: Page videos endpoint
+        vdata: Dict[str, Any] = {
+            "file_url": video_url,
+            "description": description or "",
+            "access_token": cfg.page_token,
+        }
+        if scheduled_publish_time:
+            vdata["published"] = "false"
+            vdata["scheduled_publish_time"] = str(int(scheduled_publish_time))
+            vdata["unpublished_content_type"] = "SCHEDULED"
+        else:
+            vdata["published"] = "true"
         ok_v, vpay, vstatus = request_json(
             "POST",
             f"{_base(cfg)}/{cfg.page_id}/videos",
-            data={
-                "file_url": video_url,
-                "description": description or "",
-                "published": "true",
-                "access_token": cfg.page_token,
-            },
+            data=vdata,
             timeout=300,
         )
         if ok_v:
@@ -158,6 +171,7 @@ def publish_reel(
                 "kind": "reel",
                 "mode": "videos_fallback",
                 "id": vpay.get("id"),
+                "scheduled_publish_time": scheduled_publish_time,
                 "raw": {"finish_error": finish, "videos": vpay},
             }
         return {
@@ -174,6 +188,7 @@ def publish_reel(
         "kind": "reel",
         "id": finish.get("post_id") or finish.get("id") or video_id,
         "video_id": video_id,
+        "scheduled_publish_time": scheduled_publish_time,
         "raw": finish,
     }
 
@@ -187,31 +202,58 @@ def publish_day(
     local_image: Optional[Path] = None,
     local_video: Optional[Path] = None,
     title: str = "名序｜每日吉祥",
+    yyyymmdd: str = "",
 ) -> Dict[str, Any]:
     results: Dict[str, Any] = {"ok": False, "channel": "facebook", "posts": {}}
+
+    plan = meta_publish_plan(yyyymmdd) if yyyymmdd else {
+        "mode": "immediate",
+        "scheduled": False,
+        "scheduledPublicAt": None,
+        "scheduled_publish_time": None,
+    }
+    sched = plan.get("scheduled_publish_time")
+    results["scheduleMode"] = plan.get("mode")
+    results["scheduledPublicAt"] = plan.get("scheduledPublicAt")
 
     image_url = public_asset_url(cfg, image_public_path) if image_public_path else ""
     video_url = public_asset_url(cfg, video_public_path) if video_public_path else ""
 
     if image_url:
-        results["posts"]["photo"] = publish_photo(cfg, image_url=image_url, caption=caption)
+        results["posts"]["photo"] = publish_photo(
+            cfg,
+            image_url=image_url,
+            caption=caption,
+            scheduled_publish_time=sched,
+        )
     elif local_image and local_image.exists():
-        # multipart fallback
         url = f"{_base(cfg)}/{cfg.page_id}/photos"
+        data: Dict[str, Any] = {
+            "caption": caption or "",
+            "access_token": cfg.page_token,
+        }
+        if sched:
+            data["published"] = "false"
+            data["scheduled_publish_time"] = str(int(sched))
+            data["unpublished_content_type"] = "SCHEDULED"
+        else:
+            data["published"] = "true"
         with local_image.open("rb") as fh:
             ok, payload, status = request_json(
                 "POST",
                 url,
-                data={
-                    "caption": caption or "",
-                    "published": "true",
-                    "access_token": cfg.page_token,
-                },
+                data=data,
                 files={"source": (local_image.name, fh, "image/jpeg")},
                 timeout=180,
             )
         results["posts"]["photo"] = (
-            {"ok": True, "kind": "photo", "id": payload.get("id"), "raw": payload}
+            {
+                "ok": True,
+                "kind": "photo",
+                "id": payload.get("id"),
+                "scheduled_publish_time": sched,
+                "raw": payload,
+            }
             if ok
             else {
                 "ok": False,
@@ -226,7 +268,11 @@ def publish_day(
 
     if video_url:
         results["posts"]["reel"] = publish_reel(
-            cfg, video_url=video_url, description=caption, title=title
+            cfg,
+            video_url=video_url,
+            description=caption,
+            title=title,
+            scheduled_publish_time=sched,
         )
     elif local_video and local_video.exists():
         results["posts"]["reel"] = {

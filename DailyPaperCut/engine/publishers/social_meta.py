@@ -115,6 +115,7 @@ def publish_social_channels(
             local_image=media["image_local"],
             local_video=media["video_local"],
             title=f"名序｜每日吉祥 {yyyymmdd}",
+            yyyymmdd=yyyymmdd,
         )
         if not results["facebook"].get("ok"):
             errors.append("facebook: " + str(results["facebook"].get("error") or "失敗"))

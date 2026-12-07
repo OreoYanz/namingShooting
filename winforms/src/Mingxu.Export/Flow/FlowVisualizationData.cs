@@ -17,6 +17,8 @@ namespace Mingxu.Export.Flow
         public string ReportTitle { get; set; }
         public FlowProfile Profile { get; set; }
         public FlowNamingCopy Naming { get; set; }
+        /// <summary>五格整體判讀（流年／命名共用；命名亦可放在 Naming.WugeReading）。</summary>
+        public string WugeReading { get; set; }
         public List<DayunSegment> DayunTimeline { get; set; }
         /// <summary>報告期間內各大運涵蓋的年份標註。</summary>
         public List<DayunPeriodNote> DayunPeriods { get; set; }

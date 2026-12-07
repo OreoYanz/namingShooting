@@ -54,6 +54,8 @@ namespace Mingxu.Export.Flow
             if (!string.IsNullOrWhiteSpace(narrativeExtraPoem))
                 data.Narrative.Poem = narrativeExtraPoem;
             data.Narrative.PoemNote = "";
+            // 與新生兒／改名相同：三才五格示意圖下方附整體判讀
+            data.WugeReading = ContentPackBuilder.BuildWugeReading(sug);
             return FlowReportHtmlBuilder.Build(data);
         }
 

@@ -75,9 +75,17 @@ http://127.0.0.1:8765/
 # 預設 true：有 token 就自動上傳；設 false 可關閉
 AUTO_PUBLISH_YOUTUBE=true
 
-# public / unlisted / private
-# public / unlisted / private（預設 private＝不公開）
-YOUTUBE_PRIVACY=private
+# 依「內容日」台北時間 00:00 排程公開（預設 true）
+# 例：12/4 預產 12/5 Shorts → 上傳為排程，12/5 00:00 自動變公開
+YOUTUBE_SCHEDULE_PUBLIC=true
+
+# 關閉排程時才看：public / unlisted / private（預設 public）
+# YOUTUBE_PRIVACY=public
+
+# 上傳若因 invalid_grant 等憑證失效：自動跑 youtube_auth.py 再開瀏覽器重授權，成功後重試上傳一次
+# 無人值守／無桌面時請設 false（否則可能等瀏覽器逾時）
+# YOUTUBE_AUTO_REAUTH=false
+# YOUTUBE_REAUTH_TIMEOUT_SEC=600
 
 # YOUTUBE_CLIENT_SECRETS=config/youtube_client_secret.json
 # YOUTUBE_TOKEN_FILE=config/youtube_token.json
@@ -86,12 +94,24 @@ YOUTUBE_PRIVACY=private
 
 未授權／沒 token 時會**略過**上傳，不中斷產生與官網發布。
 
+上傳因憑證失效失敗時（預設開啟）：會自動執行 `python youtube_auth.py` → 瀏覽器登入 → 再上傳一次。  
+請保持 OAuth 為 **In production**，否則仍可能約每 7 天需要重授權。
+
+### 排程公開行為
+
+| 情況 | 上傳設定 |
+|------|----------|
+| 內容日 00:00（台北）還在未來 | `private` + `publishAt`＝該日 00:00，到點自動公開 |
+| 內容日 00:00 已過 | 立即 `public` |
+
+預產未來多天時也會上傳 YouTube（不會一次全公開，靠排程到點才公開）。
+
 ## 4. 行為說明
 
 - 影片：當日 `short/daily_*.mp4`（約 20 秒、直式 1080×1920）
 - 標題：`名序｜每日吉祥 {日期}｜{主題} #Shorts`
 - 說明：`social/youtube.txt` ＋ `#Shorts`
-- 產生流程：產生 → 寄信 → 上官網 → **上傳 YouTube Shorts**
+- 產生流程：產生 → 寄信 → 上官網 → **上傳 YouTube Shorts**（依內容日 00:00 台北排程公開）
 
 ## 5. 常見問題
 

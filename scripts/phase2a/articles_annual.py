@@ -120,7 +120,7 @@ ANNUAL_ARTICLES = [
             ("bazi-liunian.html", "八字流年怎麼看？"),
         ],
         "guides": [
-            ("../guides/auspicious-days.html", "今日宜忌與吉祥日（原 guides）"),
+            ("../guides/auspicious-days.html", "今日宜忌與吉祥日"),
             ("../liunian.html", "流年分析服務"),
         ],
         "cta": {
@@ -267,7 +267,7 @@ ANNUAL_ARTICLES = [
         ],
         "guides": [
             ("../liunian.html", "流年分析服務"),
-            ("../guides/auspicious-days.html", "今日宜忌與吉祥日（原 guides）"),
+            ("../guides/auspicious-days.html", "今日宜忌與吉祥日"),
         ],
         "cta": {
             "heading": "需要個人化的年度節奏參考？",

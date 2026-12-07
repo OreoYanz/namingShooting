@@ -142,7 +142,33 @@ PUBLIC_MEDIA_BASE_URL=https://mingxu.mingxu.workers.dev
 
 `INSTAGRAM_ACCESS_TOKEN` 若留空，程式會改用 `META_PAGE_ACCESS_TOKEN`。
 
-## 8. 工作台怎麼發
+## 8. 自動發文（排程／每日腳本）
+
+填好 `.env` 後：
+
+```env
+AUTO_PUBLISH_META=facebook
+META_SCHEDULE_PUBLIC=true
+```
+
+行為（與 YouTube 類似）：
+
+| 情況 | Facebook |
+|------|----------|
+| 預產未來日（如 12/4 產 12/5） | 靜態圖＋Reels **排程**該日台北 **00:00** 公開 |
+| 內容日 00:00 已過／太近（＜10 分） | **立刻**公開 |
+| 超過約 29 天 | 改立刻公開（Meta Reels 排程上限） |
+
+自測憑證：
+
+```bash
+cd DailyPaperCut
+python meta_check.py
+```
+
+`run_daily_auto.py` 產生完成後會依 `AUTO_PUBLISH_META` 自動發；`instagram`／`threads` 仍只在「今天」發。
+
+## 9. 工作台怎麼發
 
 1. 產生當日包（含 `last.jpg`、`short/*.mp4`、social 文案）
 2. 勾選 **Facebook／Instagram／Threads**（可連同官網）
@@ -150,7 +176,7 @@ PUBLIC_MEDIA_BASE_URL=https://mingxu.mingxu.workers.dev
    - IG／Threads／Reels 需要 **公開 HTTPS 圖／影網址** → 會先確保官網 `assets/daily/` 已更新並 push  
    - 每個平台會嘗試：**靜態圖貼文 + Reels（MP4）**
 
-## 9. 常見錯誤
+## 10. 常見錯誤
 
 | 訊息／狀況 | 處理 |
 |------------|------|
@@ -160,11 +186,11 @@ PUBLIC_MEDIA_BASE_URL=https://mingxu.mingxu.workers.dev
 | PPA / 兩步驟驗證 | 到粉專完成 Page Publishing Authorization，帳號開 2FA |
 | Development 模式別人看不到 | 正常；對外開放需 App Review + Live |
 
-## 10. 快速自測（填好 .env 後）
+## 11. 快速自測（填好 .env 後）
 
 ```bash
 cd DailyPaperCut
-python -c "from engine.publishers.meta_config import load_meta_config; print(load_meta_config().summary())"
+python meta_check.py
 ```
 
-再於工作台對某一天只勾 Facebook 試發一則靜態圖。
+再於工作台對某一天只勾 Facebook 試發，或等隔天 `run_daily_auto` 自動發。

@@ -1,10 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T08:44:56",
+  "updatedAt": "2026-12-14T08:46:48",
   "timezone": "Asia/Taipei",
   "todayKey": "20261214",
-  "count": 80,
+  "count": 81,
   "days": [
+    {
+      "dateKey": "20261220",
+      "date": "2026-12-20",
+      "dateLine1": "115年12月20日 農曆冬月十二",
+      "dateLine2": "丙午 [馬] 年庚子月戊辰日",
+      "fortuneLevel": "平",
+      "mainTheme": "順水流財",
+      "secondaryTheme": "納採開運",
+      "summaryText": "今天宜納採與祭祀，切勿開市與置產，讓財運順流而來。",
+      "rocDate": "115年12月20日",
+      "gif": "assets/daily/daily_20261220.gif",
+      "preview": "assets/daily/daily_20261220_preview.jpg",
+      "last": "assets/daily/daily_20261220_last.jpg",
+      "mp4": "assets/daily/daily_20261220.mp4",
+      "page": "daily/20261220.html"
+    },
     {
       "dateKey": "20261219",
       "date": "2026-12-19",

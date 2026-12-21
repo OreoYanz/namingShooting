@@ -3,6 +3,20 @@
   "note": "由 WinForms 匯出 PDF 時產生的 .case.json 併入此檔 cases 陣列。",
   "cases": [
     {
+      "id": "nb-20261221162243-OO",
+      "service": "newborn",
+      "serviceLabel": "新生兒命名",
+      "birthDate": "2026-12",
+      "region": "基隆市",
+      "displayName": "張OO",
+      "surname": "張",
+      "isCompoundSurname": false,
+      "gender": "男",
+      "exportedAt": "2026-12-21T16:22:43+08:00",
+      "image": "厚德、穩載、大地含章",
+      "macroStage": ""
+    },
+    {
       "id": "nb-20261022173753-OO",
       "service": "newborn",
       "serviceLabel": "新生兒命名",

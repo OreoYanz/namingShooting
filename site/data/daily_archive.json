@@ -1,10 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T08:43:34",
+  "updatedAt": "2026-12-22T08:41:31",
   "timezone": "Asia/Taipei",
-  "todayKey": "20261221",
-  "count": 88,
+  "todayKey": "20261222",
+  "count": 89,
   "days": [
+    {
+      "dateKey": "20261228",
+      "date": "2026-12-28",
+      "dateLine1": "115年12月28日 農曆冬月二十",
+      "dateLine2": "丙午 [馬] 年庚子月丙子日",
+      "fortuneLevel": "慎",
+      "mainTheme": "守中求穩",
+      "secondaryTheme": "整理節奏",
+      "summaryText": "靜下心來整理生活，避免不必要的變動與改變。",
+      "rocDate": "115年12月28日",
+      "gif": "assets/daily/daily_20261228.gif",
+      "preview": "assets/daily/daily_20261228_preview.jpg",
+      "last": "assets/daily/daily_20261228_last.jpg",
+      "mp4": "assets/daily/daily_20261228.mp4",
+      "page": "daily/20261228.html"
+    },
     {
       "dateKey": "20261227",
       "date": "2026-12-27",

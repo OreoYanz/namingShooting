@@ -1,10 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T08:42:04",
+  "updatedAt": "2026-12-24T08:41:32",
   "timezone": "Asia/Taipei",
-  "todayKey": "20261223",
-  "count": 90,
+  "todayKey": "20261224",
+  "count": 91,
   "days": [
+    {
+      "dateKey": "20261230",
+      "date": "2026-12-30",
+      "dateLine1": "115年12月30日 農曆冬月廿二",
+      "dateLine2": "丙午 [馬] 年庚子月戊寅日",
+      "fortuneLevel": "中吉",
+      "mainTheme": "順水流財",
+      "secondaryTheme": "訂盟開運",
+      "summaryText": "今天適合訂盟與納採，謹記避免出火與嫁娶。",
+      "rocDate": "115年12月30日",
+      "gif": "assets/daily/daily_20261230.gif",
+      "preview": "assets/daily/daily_20261230_preview.jpg",
+      "last": "assets/daily/daily_20261230_last.jpg",
+      "mp4": "assets/daily/daily_20261230.mp4",
+      "page": "daily/20261230.html"
+    },
     {
       "dateKey": "20261229",
       "date": "2026-12-29",

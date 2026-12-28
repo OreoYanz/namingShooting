@@ -1,10 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T08:43:00",
+  "updatedAt": "2026-12-28T08:44:42",
   "timezone": "Asia/Taipei",
   "todayKey": "20261228",
-  "count": 93,
+  "count": 94,
   "days": [
+    {
+      "dateKey": "20270102",
+      "date": "2027-01-02",
+      "dateLine1": "116年1月2日 農曆冬月廿五",
+      "dateLine2": "丙午 [馬] 年庚子月辛巳日",
+      "fortuneLevel": "中吉",
+      "mainTheme": "順水流財",
+      "secondaryTheme": "嫁娶開運",
+      "summaryText": "在辛巳日把握嫁娶良機，切記避開出行影響運勢。",
+      "rocDate": "116年1月2日",
+      "gif": "assets/daily/daily_20270102.gif",
+      "preview": "assets/daily/daily_20270102_preview.jpg",
+      "last": "assets/daily/daily_20270102_last.jpg",
+      "mp4": "assets/daily/daily_20270102.mp4",
+      "page": "daily/20270102.html"
+    },
     {
       "dateKey": "20270101",
       "date": "2027-01-01",

@@ -455,6 +455,14 @@ def write_sitemap(root: Path, day_keys: List[str], *, today_key: Optional[str] =
         if len(k) == 8 and not is_future_date_key(k, today_key=today)
     ]
     urls = static + [f"{SITE_BASE}/daily/{k}.html" for k in published_days]
+    # 波段觀察看板（與每日吉祥 /daily 分開）
+    if (root / "swing.html").exists():
+        urls.append(f"{SITE_BASE}/swing.html")
+    swing_dir = root / "swing"
+    if swing_dir.is_dir():
+        for p in sorted(swing_dir.glob("????????.html")):
+            if p.stem.isdigit() and len(p.stem) == 8 and not is_future_date_key(p.stem, today_key=today):
+                urls.append(f"{SITE_BASE}/swing/{p.stem}.html")
     body = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ""]
     for loc in urls:
         body.append("  <url>")

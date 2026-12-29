@@ -424,6 +424,20 @@ def write_sitemap(folder: Path) -> None:
             path = f"/daily/{p.name}"
             if path not in daily:
                 daily.append(path)
+    swing: list[str] = []
+    if (folder / "swing.html").exists():
+        swing.append("/swing.html")
+    if existing.exists():
+        for m in re.findall(r"<loc>(https://mingxu\.mingxu\.workers\.dev/swing/\d{8}\.html)</loc>", existing.read_text(encoding="utf-8", errors="replace")):
+            path = m.replace(BASE, "")
+            if path not in swing:
+                swing.append(path)
+    swing_dir = folder / "swing"
+    if swing_dir.is_dir():
+        for p in sorted(swing_dir.glob("????????.html"), reverse=True):
+            path = f"/swing/{p.name}"
+            if path not in swing:
+                swing.append(path)
     knowledge_articles: list[str] = []
     knowledge_dir = folder / "knowledge"
     if knowledge_dir.is_dir():
@@ -438,7 +452,7 @@ def write_sitemap(folder: Path) -> None:
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
         "",
     ]
-    for path in entries + knowledge_articles + daily:
+    for path in entries + knowledge_articles + daily + swing:
         lines.append("  <url>")
         lines.append(f"    <loc>{BASE}{path}</loc>")
         lines.append("  </url>")
@@ -448,7 +462,7 @@ def write_sitemap(folder: Path) -> None:
     (folder / "sitemap.xml").write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print(
         f"updated {folder.relative_to(ROOT)}/sitemap.xml "
-        f"({len(entries)+len(knowledge_articles)+len(daily)} urls)"
+        f"({len(entries)+len(knowledge_articles)+len(daily)+len(swing)} urls)"
     )
 
 

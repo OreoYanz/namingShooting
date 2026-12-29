@@ -1,10 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T08:45:58",
+  "updatedAt": "2026-12-29T08:42:18",
   "timezone": "Asia/Taipei",
-  "todayKey": "20261228",
-  "count": 95,
+  "todayKey": "20261229",
+  "count": 96,
   "days": [
+    {
+      "dateKey": "20270104",
+      "date": "2027-01-04",
+      "dateLine1": "116年1月4日 農曆冬月廿七",
+      "dateLine2": "丙午 [馬] 年庚子月癸未日",
+      "fortuneLevel": "中吉",
+      "mainTheme": "冠笄開運",
+      "secondaryTheme": "順水流財",
+      "summaryText": "抓住適合的時機納財，並避免動土尋求順利。",
+      "rocDate": "116年1月4日",
+      "gif": "assets/daily/daily_20270104.gif",
+      "preview": "assets/daily/daily_20270104_preview.jpg",
+      "last": "assets/daily/daily_20270104_last.jpg",
+      "mp4": "assets/daily/daily_20270104.mp4",
+      "page": "daily/20270104.html"
+    },
     {
       "dateKey": "20270103",
       "date": "2027-01-03",

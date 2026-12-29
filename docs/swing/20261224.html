@@ -169,6 +169,8 @@
     
 
 
+
+
 .board-toolbar {
   display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
   margin: 0 0 14px; padding: 10px 12px;
@@ -201,33 +203,27 @@ body.deck-mode .deck-bar { display: flex; }
 .guide-more summary { cursor: pointer; font-weight: 600; }
 .flash {
   padding: 0; background: transparent; border: 0; box-shadow: none;
-  perspective: 1100px; cursor: pointer;
+  cursor: default;
 }
-.flash .flip {
-  position: relative; min-height: 420px;
-  transform-style: preserve-3d; transition: transform .45s ease;
-}
-.flash.is-flipped .flip { transform: rotateY(180deg); }
 .flash .face {
-  backface-visibility: hidden; -webkit-backface-visibility: hidden;
   background: #fffcf7; border: 1px solid #d9d3c7; border-radius: 14px;
   border-top: 5px solid #5a574e; padding: 12px 14px;
   box-shadow: 0 8px 18px rgba(28,26,22,0.06);
+  min-height: 0; display: flex; flex-direction: column;
+  transition: box-shadow .15s ease, transform .15s ease;
 }
-.flash.color-exit .face { border-top-color: #8b2e2e; }
-.flash.color-profit .face { border-top-color: #1f5c3a; }
-.flash.color-entry .face { border-top-color: #1e4d7b; }
-.flash.color-watch .face { border-top-color: #8a5a12; }
-.flash.color-pullback .face { border-top-color: #5c4a1f; }
-.flash.color-caution .face { border-top-color: #6b3d16; }
-.flash .front { min-height: 420px; display: flex; flex-direction: column; }
-.flash .back .metrics { grid-template-columns: repeat(2, 1fr); }
-.flash .back {
-  position: absolute; inset: 0; transform: rotateY(180deg);
-  overflow: auto;
+.flash.color-exit .face, .board-detail.color-exit { border-top-color: #8b2e2e; }
+.flash.color-profit .face, .board-detail.color-profit { border-top-color: #1f5c3a; }
+.flash.color-entry .face, .board-detail.color-entry { border-top-color: #1e4d7b; }
+.flash.color-watch .face, .board-detail.color-watch { border-top-color: #8a5a12; }
+.flash.color-pullback .face, .board-detail.color-pullback { border-top-color: #5c4a1f; }
+.flash.color-caution .face, .board-detail.color-caution { border-top-color: #6b3d16; }
+.flash:hover .face, .flash.is-active .face {
+  box-shadow: 0 10px 24px rgba(28,26,22,0.12);
+  transform: translateY(-1px);
 }
 .flash .hint {
-  margin: auto 0 0; padding-top: 8px; color: #5d584f; font-size: 0.78rem;
+  margin: 8px 0 0; color: #5d584f; font-size: 0.78rem;
 }
 .front-metrics {
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 8px 0 4px;
@@ -235,18 +231,32 @@ body.deck-mode .deck-bar { display: flex; }
 .front-metrics div { background: #f7f3ea; border-radius: 8px; padding: 6px 8px; }
 .front-metrics span { display: block; font-size: 0.72rem; color: #5d584f; }
 .front-metrics b { font-size: 1rem; }
+.flash .card-detail { display: none; }
 .flash:focus { outline: 2px solid #1e4d7b; outline-offset: 2px; }
 .flash.is-hidden, .board-section.is-hidden { display: none !important; }
+.board-detail {
+  position: fixed; z-index: 40; width: min(480px, calc(100vw - 16px));
+  max-height: min(84vh, 760px); overflow: auto;
+  background: #fffcf7; border: 1px solid #d9d3c7; border-radius: 14px;
+  border-top: 5px solid #5a574e; padding: 14px 16px;
+  box-shadow: 0 16px 40px rgba(28,26,22,0.18);
+}
+.board-detail[hidden] { display: none !important; }
+.board-detail .metrics { grid-template-columns: repeat(2, 1fr); }
+.board-detail h3 { margin: 0 0 4px; font-size: 1.12rem; }
+.board-detail h3 small { color: #5d584f; font-weight: 400; margin-left: 6px; }
 body.deck-mode .card-grid { display: block; }
 body.deck-mode .flash { max-width: 420px; margin: 0 auto 12px; }
-body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
-@media (max-width: 640px) {
-  .flash .flip, .flash .front { min-height: 400px; }
+@media (max-width: 720px) {
+  .board-detail {
+    left: 8px !important; right: 8px; width: auto;
+    top: auto !important; bottom: 8px; max-height: 70vh;
+  }
+  .board-detail .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media print {
-  .board-toolbar, .deck-bar, .flash .hint { display: none !important; }
-  .flash .flip { transform: none !important; min-height: 0; }
-  .flash .back { position: static; transform: none; overflow: visible; margin-top: 8px; }
+  .board-toolbar, .deck-bar, .flash .hint, .board-detail { display: none !important; }
+  .flash .card-detail { display: block !important; margin-top: 8px; }
   .flash .face { box-shadow: none; }
 }
 
@@ -266,7 +276,7 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
 
     </style>
 </head>
-<body data-board="interactive">
+<body data-board="interactive" data-ui="hover">
   <div class="wrap">
     <nav class="site-nav" aria-label="站內導覽"><a href="../swing.html">每日彙整</a><a href="../index.html">名序首頁</a><span class="muted">115年12月24日</span><a href="20261223.html">← 115年12月23日</a><a href="20261228.html">115年12月28日 →</a></nav>
     <h1>波段觀察看板 20261224_084153</h1>
@@ -353,11 +363,15 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
           <h2>小資推薦（股價 ≤ 100 元） <em>1</em></h2>
           <p class="section-note">收盤價 ≤ 100 元，且決策為建議進場／可進場（偏弱）。適合小資金分批觀察，仍要看偏離 MA20 與量能。</p>
           <div class="card-grid">
-        <article class="flash card color-entry" data-code="3702" data-name="大聯大" data-color="entry" data-group="budget" data-budget="1" tabindex="0" role="button" aria-pressed="false"><div class="flip"><div class="face front"><div class="card-top">
+        <article class="flash card color-entry" data-code="3702" data-name="大聯大" data-color="entry" data-group="budget" data-budget="1" tabindex="0"><div class="face"><div class="card-top">
             <span class="badge">建議進場</span>
             <span class="conf">信心 高</span>
           </div><h3>3702 大聯大
-            <small>投信布局</small></h3><p class="one-liner">急漲回檔後回到健康區並再次轉強</p><div class="front-metrics"><div><span>收盤</span><b>87.50</b></div><div><span>總分</span><b>95</b></div><div><span>偏離MA20</span><b>7.5%</b></div><div><span>RSI</span><b>57</b></div></div><p class="hint">點一下翻面看細節</p></div><div class="face back"><div class="metrics">
+            <small>投信布局</small></h3><p class="one-liner">急漲回檔後回到健康區並再次轉強</p><div class="front-metrics"><div><span>收盤</span><b>87.50</b></div><div><span>總分</span><b>95</b></div><div><span>偏離MA20</span><b>7.5%</b></div><div><span>RSI</span><b>57</b></div></div><p class="hint">滑過看完整資料</p></div><div class="card-detail"><div class="card-top">
+            <span class="badge">建議進場</span>
+            <span class="conf">信心 高</span>
+          </div><h3>3702 大聯大
+            <small>投信布局</small></h3><p class="one-liner">急漲回檔後回到健康區並再次轉強</p><div class="metrics">
             <div><span>收盤</span><b>87.50</b></div>
             <div><span>總分</span><b>95</b></div>
             <div><span>長期趨勢</span><b class="trend-label trend-轉強">轉強</b></div>
@@ -381,7 +395,7 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
             <span>出場: —</span>
             <span class="exit-label"></span>
           </div>
-        <p class="hint">再點一下回到正面</p></div></div></article>
+        </div></article>
         </div>
         </section>
         
@@ -390,11 +404,15 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
           <h2>建議進場 <em>1</em></h2>
           
           <div class="card-grid">
-        <article class="flash card color-entry" data-code="3702" data-name="大聯大" data-color="entry" data-group="entry" data-budget="0" tabindex="0" role="button" aria-pressed="false"><div class="flip"><div class="face front"><div class="card-top">
+        <article class="flash card color-entry" data-code="3702" data-name="大聯大" data-color="entry" data-group="entry" data-budget="0" tabindex="0"><div class="face"><div class="card-top">
             <span class="badge">建議進場</span>
             <span class="conf">信心 高</span>
           </div><h3>3702 大聯大
-            <small>投信布局</small></h3><p class="one-liner">急漲回檔後回到健康區並再次轉強</p><div class="front-metrics"><div><span>收盤</span><b>87.50</b></div><div><span>總分</span><b>95</b></div><div><span>偏離MA20</span><b>7.5%</b></div><div><span>RSI</span><b>57</b></div></div><p class="hint">點一下翻面看細節</p></div><div class="face back"><div class="metrics">
+            <small>投信布局</small></h3><p class="one-liner">急漲回檔後回到健康區並再次轉強</p><div class="front-metrics"><div><span>收盤</span><b>87.50</b></div><div><span>總分</span><b>95</b></div><div><span>偏離MA20</span><b>7.5%</b></div><div><span>RSI</span><b>57</b></div></div><p class="hint">滑過看完整資料</p></div><div class="card-detail"><div class="card-top">
+            <span class="badge">建議進場</span>
+            <span class="conf">信心 高</span>
+          </div><h3>3702 大聯大
+            <small>投信布局</small></h3><p class="one-liner">急漲回檔後回到健康區並再次轉強</p><div class="metrics">
             <div><span>收盤</span><b>87.50</b></div>
             <div><span>總分</span><b>95</b></div>
             <div><span>長期趨勢</span><b class="trend-label trend-轉強">轉強</b></div>
@@ -418,7 +436,7 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
             <span>出場: —</span>
             <span class="exit-label"></span>
           </div>
-        <p class="hint">再點一下回到正面</p></div></div></article>
+        </div></article>
         </div>
         </section>
         
@@ -428,11 +446,15 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
           <h2>等回檔／突破觀察（防追高） <em>9</em></h2>
           
           <div class="card-grid">
-        <article class="flash card color-pullback" data-code="3706" data-name="神達" data-color="pullback" data-group="pullback" data-budget="0" tabindex="0" role="button" aria-pressed="false"><div class="flip"><div class="face front"><div class="card-top">
+        <article class="flash card color-pullback" data-code="3706" data-name="神達" data-color="pullback" data-group="pullback" data-budget="0" tabindex="0"><div class="face"><div class="card-top">
             <span class="badge">突破觀察中</span>
             <span class="conf">信心 中</span>
           </div><h3>3706 神達
-            <small>投信布局</small></h3><p class="one-liner">已突破但先不追，等站穩再進</p><div class="front-metrics"><div><span>收盤</span><b>73.00</b></div><div><span>總分</span><b>78</b></div><div><span>偏離MA20</span><b>17.4%</b></div><div><span>RSI</span><b>67</b></div></div><p class="hint">點一下翻面看細節</p></div><div class="face back"><div class="metrics">
+            <small>投信布局</small></h3><p class="one-liner">已突破但先不追，等站穩再進</p><div class="front-metrics"><div><span>收盤</span><b>73.00</b></div><div><span>總分</span><b>78</b></div><div><span>偏離MA20</span><b>17.4%</b></div><div><span>RSI</span><b>67</b></div></div><p class="hint">滑過看完整資料</p></div><div class="card-detail"><div class="card-top">
+            <span class="badge">突破觀察中</span>
+            <span class="conf">信心 中</span>
+          </div><h3>3706 神達
+            <small>投信布局</small></h3><p class="one-liner">已突破但先不追，等站穩再進</p><div class="metrics">
             <div><span>收盤</span><b>73.00</b></div>
             <div><span>總分</span><b>78</b></div>
             <div><span>長期趨勢</span><b class="trend-label trend-轉強">轉強</b></div>
@@ -456,13 +478,17 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
             <span>出場: —</span>
             <span class="exit-label"></span>
           </div>
-        <p class="hint">再點一下回到正面</p></div></div></article>
+        </div></article>
         
-        <article class="flash card color-pullback" data-code="2451" data-name="創見" data-color="pullback" data-group="pullback" data-budget="0" tabindex="0" role="button" aria-pressed="false"><div class="flip"><div class="face front"><div class="card-top">
+        <article class="flash card color-pullback" data-code="2451" data-name="創見" data-color="pullback" data-group="pullback" data-budget="0" tabindex="0"><div class="face"><div class="card-top">
             <span class="badge">突破觀察中</span>
             <span class="conf">信心 中</span>
           </div><h3>2451 創見
-            <small>投信布局</small></h3><p class="one-liner">已突破但先不追，等站穩再進</p><div class="front-metrics"><div><span>收盤</span><b>291.50</b></div><div><span>總分</span><b>78</b></div><div><span>偏離MA20</span><b>19.3%</b></div><div><span>RSI</span><b>68</b></div></div><p class="hint">點一下翻面看細節</p></div><div class="face back"><div class="metrics">
+            <small>投信布局</small></h3><p class="one-liner">已突破但先不追，等站穩再進</p><div class="front-metrics"><div><span>收盤</span><b>291.50</b></div><div><span>總分</span><b>78</b></div><div><span>偏離MA20</span><b>19.3%</b></div><div><span>RSI</span><b>68</b></div></div><p class="hint">滑過看完整資料</p></div><div class="card-detail"><div class="card-top">
+            <span class="badge">突破觀察中</span>
+            <span class="conf">信心 中</span>
+          </div><h3>2451 創見
+            <small>投信布局</small></h3><p class="one-liner">已突破但先不追，等站穩再進</p><div class="metrics">
             <div><span>收盤</span><b>291.50</b></div>
             <div><span>總分</span><b>78</b></div>
             <div><span>長期趨勢</span><b class="trend-label trend-轉強">轉強</b></div>
@@ -486,13 +512,17 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
             <span>出場: —</span>
             <span class="exit-label"></span>
           </div>
-        <p class="hint">再點一下回到正面</p></div></div></article>
+        </div></article>
         
-        <article class="flash card color-pullback" data-code="2548" data-name="華固" data-color="pullback" data-group="pullback" data-budget="0" tabindex="0" role="button" aria-pressed="false"><div class="flip"><div class="face front"><div class="card-top">
+        <article class="flash card color-pullback" data-code="2548" data-name="華固" data-color="pullback" data-group="pullback" data-budget="0" tabindex="0"><div class="face"><div class="card-top">
             <span class="badge">突破觀察中</span>
             <span class="conf">信心 中</span>
           </div><h3>2548 華固
-            <small>投信布局</small></h3><p class="one-liner">已突破但先不追，等站穩再進</p><div class="front-metrics"><div><span>收盤</span><b>115.00</b></div><div><span>總分</span><b>78</b></div><div><span>偏離MA20</span><b>15.0%</b></div><div><span>RSI</span><b>83</b></div></div><p class="hint">點一下翻面看細節</p></div><div class="face back"><div class="metrics">
+            <small>投信布局</small></h3><p class="one-liner">已突破但先不追，等站穩再進</p><div class="front-metrics"><div><span>收盤</span><b>115.00</b></div><div><span>總分</span><b>78</b></div><div><span>偏離MA20</span><b>15.0%</b></div><div><span>RSI</span><b>83</b></div></div><p class="hint">滑過看完整資料</p></div><div class="card-detail"><div class="card-top">
+            <span class="badge">突破觀察中</span>
+            <span class="conf">信心 中</span>
+          </div><h3>2548 華固
+            <small>投信布局</small></h3><p class="one-liner">已突破但先不追，等站穩再進</p><div class="metrics">
             <div><span>收盤</span><b>115.00</b></div>
             <div><span>總分</span><b>78</b></div>
             <div><span>長期趨勢</span><b class="trend-label trend-多頭">多頭</b></div>
@@ -516,13 +546,17 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
             <span>出場: —</span>
             <span class="exit-label"></span>
           </div>
-        <p class="hint">再點一下回到正面</p></div></div></article>
+        </div></article>
         
-        <article class="flash card color-pullback" data-code="8926" data-name="台汽電" data-color="pullback" data-group="pullback" data-budget="0" tabindex="0" role="button" aria-pressed="false"><div class="flip"><div class="face front"><div class="card-top">
+        <article class="flash card color-pullback" data-code="8926" data-name="台汽電" data-color="pullback" data-group="pullback" data-budget="0" tabindex="0"><div class="face"><div class="card-top">
             <span class="badge">等回檔再進</span>
             <span class="conf">信心 中</span>
           </div><h3>8926 台汽電
-            <small>投信布局</small></h3><p class="one-liner">結構偏多但伸展／急漲／近高，等回測再進</p><div class="front-metrics"><div><span>收盤</span><b>56.30</b></div><div><span>總分</span><b>78</b></div><div><span>偏離MA20</span><b>14.3%</b></div><div><span>RSI</span><b>71</b></div></div><p class="hint">點一下翻面看細節</p></div><div class="face back"><div class="metrics">
+            <small>投信布局</small></h3><p class="one-liner">結構偏多但伸展／急漲／近高，等回測再進</p><div class="front-metrics"><div><span>收盤</span><b>56.30</b></div><div><span>總分</span><b>78</b></div><div><span>偏離MA20</span><b>14.3%</b></div><div><span>RSI</span><b>71</b></div></div><p class="hint">滑過看完整資料</p></div><div class="card-detail"><div class="card-top">
+            <span class="badge">等回檔再進</span>
+            <span class="conf">信心 中</span>
+          </div><h3>8926 台汽電
+            <small>投信布局</small></h3><p class="one-liner">結構偏多但伸展／急漲／近高，等回測再進</p><div class="metrics">
             <div><span>收盤</span><b>56.30</b></div>
             <div><span>總分</span><b>78</b></div>
             <div><span>長期趨勢</span><b class="trend-label trend-轉強">轉強</b></div>
@@ -546,13 +580,17 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
             <span>出場: —</span>
             <span class="exit-label"></span>
           </div>
-        <p class="hint">再點一下回到正面</p></div></div></article>
+        </div></article>
         
-        <article class="flash card color-pullback" data-code="3036" data-name="文曄" data-color="pullback" data-group="pullback" data-budget="0" tabindex="0" role="button" aria-pressed="false"><div class="flip"><div class="face front"><div class="card-top">
+        <article class="flash card color-pullback" data-code="3036" data-name="文曄" data-color="pullback" data-group="pullback" data-budget="0" tabindex="0"><div class="face"><div class="card-top">
             <span class="badge">突破觀察中</span>
             <span class="conf">信心 中</span>
           </div><h3>3036 文曄
-            <small>投信新進</small></h3><p class="one-liner">已突破但先不追，等站穩再進</p><div class="front-metrics"><div><span>收盤</span><b>198.00</b></div><div><span>總分</span><b>78</b></div><div><span>偏離MA20</span><b>13.7%</b></div><div><span>RSI</span><b>63</b></div></div><p class="hint">點一下翻面看細節</p></div><div class="face back"><div class="metrics">
+            <small>投信新進</small></h3><p class="one-liner">已突破但先不追，等站穩再進</p><div class="front-metrics"><div><span>收盤</span><b>198.00</b></div><div><span>總分</span><b>78</b></div><div><span>偏離MA20</span><b>13.7%</b></div><div><span>RSI</span><b>63</b></div></div><p class="hint">滑過看完整資料</p></div><div class="card-detail"><div class="card-top">
+            <span class="badge">突破觀察中</span>
+            <span class="conf">信心 中</span>
+          </div><h3>3036 文曄
+            <small>投信新進</small></h3><p class="one-liner">已突破但先不追，等站穩再進</p><div class="metrics">
             <div><span>收盤</span><b>198.00</b></div>
             <div><span>總分</span><b>78</b></div>
             <div><span>長期趨勢</span><b class="trend-label trend-轉強">轉強</b></div>
@@ -576,13 +614,17 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
             <span>出場: —</span>
             <span class="exit-label"></span>
           </div>
-        <p class="hint">再點一下回到正面</p></div></div></article>
+        </div></article>
         
-        <article class="flash card color-pullback" data-code="2316" data-name="楠梓電" data-color="pullback" data-group="pullback" data-budget="0" tabindex="0" role="button" aria-pressed="false"><div class="flip"><div class="face front"><div class="card-top">
+        <article class="flash card color-pullback" data-code="2316" data-name="楠梓電" data-color="pullback" data-group="pullback" data-budget="0" tabindex="0"><div class="face"><div class="card-top">
             <span class="badge">等回檔再進</span>
             <span class="conf">信心 中</span>
           </div><h3>2316 楠梓電
-            <small>投信新進</small></h3><p class="one-liner">結構偏多但伸展／急漲／近高，等回測再進</p><div class="front-metrics"><div><span>收盤</span><b>143.00</b></div><div><span>總分</span><b>78</b></div><div><span>偏離MA20</span><b>12.9%</b></div><div><span>RSI</span><b>59</b></div></div><p class="hint">點一下翻面看細節</p></div><div class="face back"><div class="metrics">
+            <small>投信新進</small></h3><p class="one-liner">結構偏多但伸展／急漲／近高，等回測再進</p><div class="front-metrics"><div><span>收盤</span><b>143.00</b></div><div><span>總分</span><b>78</b></div><div><span>偏離MA20</span><b>12.9%</b></div><div><span>RSI</span><b>59</b></div></div><p class="hint">滑過看完整資料</p></div><div class="card-detail"><div class="card-top">
+            <span class="badge">等回檔再進</span>
+            <span class="conf">信心 中</span>
+          </div><h3>2316 楠梓電
+            <small>投信新進</small></h3><p class="one-liner">結構偏多但伸展／急漲／近高，等回測再進</p><div class="metrics">
             <div><span>收盤</span><b>143.00</b></div>
             <div><span>總分</span><b>78</b></div>
             <div><span>長期趨勢</span><b class="trend-label trend-轉強">轉強</b></div>
@@ -606,13 +648,17 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
             <span>出場: —</span>
             <span class="exit-label"></span>
           </div>
-        <p class="hint">再點一下回到正面</p></div></div></article>
+        </div></article>
         
-        <article class="flash card color-pullback" data-code="2395" data-name="研華" data-color="pullback" data-group="pullback" data-budget="0" tabindex="0" role="button" aria-pressed="false"><div class="flip"><div class="face front"><div class="card-top">
+        <article class="flash card color-pullback" data-code="2395" data-name="研華" data-color="pullback" data-group="pullback" data-budget="0" tabindex="0"><div class="face"><div class="card-top">
             <span class="badge">等回檔再進</span>
             <span class="conf">信心 中</span>
           </div><h3>2395 研華
-            <small>投信新進</small></h3><p class="one-liner">結構偏多但伸展／急漲／近高，等回測再進</p><div class="front-metrics"><div><span>收盤</span><b>813.00</b></div><div><span>總分</span><b>78</b></div><div><span>偏離MA20</span><b>20.1%</b></div><div><span>RSI</span><b>68</b></div></div><p class="hint">點一下翻面看細節</p></div><div class="face back"><div class="metrics">
+            <small>投信新進</small></h3><p class="one-liner">結構偏多但伸展／急漲／近高，等回測再進</p><div class="front-metrics"><div><span>收盤</span><b>813.00</b></div><div><span>總分</span><b>78</b></div><div><span>偏離MA20</span><b>20.1%</b></div><div><span>RSI</span><b>68</b></div></div><p class="hint">滑過看完整資料</p></div><div class="card-detail"><div class="card-top">
+            <span class="badge">等回檔再進</span>
+            <span class="conf">信心 中</span>
+          </div><h3>2395 研華
+            <small>投信新進</small></h3><p class="one-liner">結構偏多但伸展／急漲／近高，等回測再進</p><div class="metrics">
             <div><span>收盤</span><b>813.00</b></div>
             <div><span>總分</span><b>78</b></div>
             <div><span>長期趨勢</span><b class="trend-label trend-強多">強多</b></div>
@@ -636,13 +682,17 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
             <span>出場: —</span>
             <span class="exit-label"></span>
           </div>
-        <p class="hint">再點一下回到正面</p></div></div></article>
+        </div></article>
         
-        <article class="flash card color-pullback" data-code="6285" data-name="啟碁" data-color="pullback" data-group="pullback" data-budget="0" tabindex="0" role="button" aria-pressed="false"><div class="flip"><div class="face front"><div class="card-top">
+        <article class="flash card color-pullback" data-code="6285" data-name="啟碁" data-color="pullback" data-group="pullback" data-budget="0" tabindex="0"><div class="face"><div class="card-top">
             <span class="badge">等回檔再進</span>
             <span class="conf">信心 中</span>
           </div><h3>6285 啟碁
-            <small>通信網路業</small></h3><p class="one-liner">結構偏多但伸展／急漲／近高，等回測再進</p><div class="front-metrics"><div><span>收盤</span><b>282.00</b></div><div><span>總分</span><b>78</b></div><div><span>偏離MA20</span><b>26.4%</b></div><div><span>RSI</span><b>70</b></div></div><p class="hint">點一下翻面看細節</p></div><div class="face back"><div class="metrics">
+            <small>通信網路業</small></h3><p class="one-liner">結構偏多但伸展／急漲／近高，等回測再進</p><div class="front-metrics"><div><span>收盤</span><b>282.00</b></div><div><span>總分</span><b>78</b></div><div><span>偏離MA20</span><b>26.4%</b></div><div><span>RSI</span><b>70</b></div></div><p class="hint">滑過看完整資料</p></div><div class="card-detail"><div class="card-top">
+            <span class="badge">等回檔再進</span>
+            <span class="conf">信心 中</span>
+          </div><h3>6285 啟碁
+            <small>通信網路業</small></h3><p class="one-liner">結構偏多但伸展／急漲／近高，等回測再進</p><div class="metrics">
             <div><span>收盤</span><b>282.00</b></div>
             <div><span>總分</span><b>78</b></div>
             <div><span>長期趨勢</span><b class="trend-label trend-多頭">多頭</b></div>
@@ -666,13 +716,17 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
             <span>出場: —</span>
             <span class="exit-label"></span>
           </div>
-        <p class="hint">再點一下回到正面</p></div></div></article>
+        </div></article>
         
-        <article class="flash card color-pullback" data-code="4105" data-name="東洋" data-color="pullback" data-group="pullback" data-budget="0" tabindex="0" role="button" aria-pressed="false"><div class="flip"><div class="face front"><div class="card-top">
+        <article class="flash card color-pullback" data-code="4105" data-name="東洋" data-color="pullback" data-group="pullback" data-budget="0" tabindex="0"><div class="face"><div class="card-top">
             <span class="badge">突破觀察中</span>
             <span class="conf">信心 中</span>
           </div><h3>4105 東洋
-            <small>小資觀察</small></h3><p class="one-liner">已突破但先不追，等站穩再進</p><div class="front-metrics"><div><span>收盤</span><b>91.90</b></div><div><span>總分</span><b>78</b></div><div><span>偏離MA20</span><b>9.0%</b></div><div><span>RSI</span><b>76</b></div></div><p class="hint">點一下翻面看細節</p></div><div class="face back"><div class="metrics">
+            <small>小資觀察</small></h3><p class="one-liner">已突破但先不追，等站穩再進</p><div class="front-metrics"><div><span>收盤</span><b>91.90</b></div><div><span>總分</span><b>78</b></div><div><span>偏離MA20</span><b>9.0%</b></div><div><span>RSI</span><b>76</b></div></div><p class="hint">滑過看完整資料</p></div><div class="card-detail"><div class="card-top">
+            <span class="badge">突破觀察中</span>
+            <span class="conf">信心 中</span>
+          </div><h3>4105 東洋
+            <small>小資觀察</small></h3><p class="one-liner">已突破但先不追，等站穩再進</p><div class="metrics">
             <div><span>收盤</span><b>91.90</b></div>
             <div><span>總分</span><b>78</b></div>
             <div><span>長期趨勢</span><b class="trend-label trend-強多">強多</b></div>
@@ -696,7 +750,7 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
             <span>出場: —</span>
             <span class="exit-label"></span>
           </div>
-        <p class="hint">再點一下回到正面</p></div></div></article>
+        </div></article>
         </div>
         </section>
         
@@ -733,6 +787,11 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
 
 
 
+
+
+
+
+<aside id="boardDetail" class="board-detail" hidden></aside>
 <script>
 (function () {
   const cards = Array.from(document.querySelectorAll("article.flash"));
@@ -744,13 +803,69 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
   const deckPos = document.getElementById("deckPos");
   const prevBtn = document.getElementById("deckPrev");
   const nextBtn = document.getElementById("deckNext");
+  const panel = document.getElementById("boardDetail");
   let filter = "all";
   let deckIndex = 0;
+  let hideTimer = 0;
+  let activeCard = null;
+  let pinned = false;
 
   function visibleCards() {
     return cards.filter(function (card) {
       return !card.classList.contains("is-hidden");
     });
+  }
+
+  function colorClass(card) {
+    const m = (card.className || "").match(/color-[a-z]+/);
+    return m ? m[0] : "";
+  }
+
+  function placePanel(card) {
+    if (!panel || panel.hidden) return;
+    if (window.matchMedia("(max-width: 720px)").matches) return;
+    const rect = card.getBoundingClientRect();
+    const gap = 12;
+    const pw = panel.offsetWidth;
+    const ph = panel.offsetHeight;
+    let left = rect.right + gap;
+    if (left + pw > window.innerWidth - 8) left = rect.left - pw - gap;
+    if (left < 8) left = Math.max(8, window.innerWidth - pw - 8);
+    let top = rect.top;
+    if (top + ph > window.innerHeight - 8) top = window.innerHeight - ph - 8;
+    if (top < 8) top = 8;
+    panel.style.left = left + "px";
+    panel.style.top = top + "px";
+  }
+
+  function hidePanel() {
+    if (!panel) return;
+    panel.hidden = true;
+    panel.innerHTML = "";
+    if (activeCard) activeCard.classList.remove("is-active");
+    activeCard = null;
+    pinned = false;
+  }
+
+  function showPanel(card, pin) {
+    if (!panel || !card) return;
+    const detail = card.querySelector(".card-detail");
+    if (!detail) return;
+    window.clearTimeout(hideTimer);
+    if (activeCard && activeCard !== card) activeCard.classList.remove("is-active");
+    activeCard = card;
+    pinned = !!pin;
+    card.classList.add("is-active");
+    panel.className = "board-detail " + colorClass(card);
+    panel.innerHTML = detail.innerHTML;
+    panel.hidden = false;
+    placePanel(card);
+  }
+
+  function scheduleHide() {
+    if (pinned) return;
+    window.clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(hidePanel, 140);
   }
 
   function applyFilter() {
@@ -774,13 +889,8 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
       const any = sec.querySelector("article.flash:not(.is-hidden)");
       sec.classList.toggle("is-hidden", !any);
     });
+    hidePanel();
     if (document.body.classList.contains("deck-mode")) showDeck(deckIndex);
-  }
-
-  function flip(card) {
-    const on = !card.classList.contains("is-flipped");
-    card.classList.toggle("is-flipped", on);
-    card.setAttribute("aria-pressed", on ? "true" : "false");
   }
 
   function showDeck(idx) {
@@ -799,13 +909,40 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
   }
 
   cards.forEach(function (card) {
-    card.addEventListener("click", function () { flip(card); });
-    card.addEventListener("keydown", function (ev) {
-      if (ev.key === "Enter" || ev.key === " ") {
-        ev.preventDefault();
-        flip(card);
-      }
+    card.addEventListener("pointerenter", function (ev) {
+      if (ev.pointerType === "touch") return;
+      showPanel(card, false);
     });
+    card.addEventListener("pointerleave", function (ev) {
+      if (ev.pointerType === "touch") return;
+      scheduleHide();
+    });
+    card.addEventListener("focus", function () { showPanel(card, pinned); });
+    card.addEventListener("blur", function () { scheduleHide(); });
+    card.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      if (activeCard === card && pinned) hidePanel();
+      else showPanel(card, true);
+    });
+  });
+
+  if (panel) {
+    panel.addEventListener("pointerenter", function () { window.clearTimeout(hideTimer); });
+    panel.addEventListener("pointerleave", function () { scheduleHide(); });
+  }
+
+  document.addEventListener("click", function (ev) {
+    if (!pinned || !panel || panel.hidden) return;
+    if (panel.contains(ev.target)) return;
+    if (ev.target.closest && ev.target.closest("article.flash")) return;
+    hidePanel();
+  });
+
+  window.addEventListener("scroll", function () {
+    if (activeCard && panel && !panel.hidden) placePanel(activeCard);
+  }, true);
+  window.addEventListener("resize", function () {
+    if (activeCard && panel && !panel.hidden) placePanel(activeCard);
   });
 
   chips.forEach(function (chip) {
@@ -833,22 +970,24 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
       document.body.classList.toggle("deck-mode", on);
       deckBtn.classList.toggle("is-on", on);
       deckBtn.textContent = on ? "回到格子" : "字卡模式";
+      hidePanel();
       if (on) showDeck(0);
       else cards.forEach(function (card) { card.style.display = ""; });
     });
   }
-  if (prevBtn) prevBtn.addEventListener("click", function () { showDeck(deckIndex - 1); });
-  if (nextBtn) nextBtn.addEventListener("click", function () { showDeck(deckIndex + 1); });
+  if (prevBtn) prevBtn.addEventListener("click", function () { hidePanel(); showDeck(deckIndex - 1); });
+  if (nextBtn) nextBtn.addEventListener("click", function () { hidePanel(); showDeck(deckIndex + 1); });
 
   document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") hidePanel();
     if (ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "TEXTAREA")) return;
     if (ev.key === "/") {
       ev.preventDefault();
       if (search) search.focus();
     }
     if (!document.body.classList.contains("deck-mode")) return;
-    if (ev.key === "ArrowRight") showDeck(deckIndex + 1);
-    if (ev.key === "ArrowLeft") showDeck(deckIndex - 1);
+    if (ev.key === "ArrowRight") { hidePanel(); showDeck(deckIndex + 1); }
+    if (ev.key === "ArrowLeft") { hidePanel(); showDeck(deckIndex - 1); }
   });
 })();
 </script>

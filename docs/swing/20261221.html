@@ -167,6 +167,8 @@
       body { padding: 12px; }
     }
     
+
+
 .board-toolbar {
   display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
   margin: 0 0 14px; padding: 10px 12px;
@@ -202,7 +204,7 @@ body.deck-mode .deck-bar { display: flex; }
   perspective: 1100px; cursor: pointer;
 }
 .flash .flip {
-  position: relative; min-height: 248px;
+  position: relative; min-height: 420px;
   transform-style: preserve-3d; transition: transform .45s ease;
 }
 .flash.is-flipped .flip { transform: rotateY(180deg); }
@@ -218,7 +220,8 @@ body.deck-mode .deck-bar { display: flex; }
 .flash.color-watch .face { border-top-color: #8a5a12; }
 .flash.color-pullback .face { border-top-color: #5c4a1f; }
 .flash.color-caution .face { border-top-color: #6b3d16; }
-.flash .front { min-height: 248px; display: flex; flex-direction: column; }
+.flash .front { min-height: 420px; display: flex; flex-direction: column; }
+.flash .back .metrics { grid-template-columns: repeat(2, 1fr); }
 .flash .back {
   position: absolute; inset: 0; transform: rotateY(180deg);
   overflow: auto;
@@ -236,9 +239,9 @@ body.deck-mode .deck-bar { display: flex; }
 .flash.is-hidden, .board-section.is-hidden { display: none !important; }
 body.deck-mode .card-grid { display: block; }
 body.deck-mode .flash { max-width: 420px; margin: 0 auto 12px; }
-body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 320px; }
+body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 460px; }
 @media (max-width: 640px) {
-  .flash .flip, .flash .front { min-height: 230px; }
+  .flash .flip, .flash .front { min-height: 400px; }
 }
 @media print {
   .board-toolbar, .deck-bar, .flash .hint { display: none !important; }
@@ -757,6 +760,7 @@ body.deck-mode .flash .flip, body.deck-mode .flash .front { min-height: 320px; }
       </details>
     </section>
   </div>
+
 
 
 <script>

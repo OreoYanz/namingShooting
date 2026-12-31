@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T08:41:53",
-  "todayKey": "20261230",
-  "displayKey": "20261230",
-  "page": "swing/20261230.html",
+  "updatedAt": "2026-12-31T08:42:01",
+  "todayKey": "20261231",
+  "displayKey": "20261231",
+  "page": "swing/20261231.html",
   "day": {
-    "dateKey": "20261230",
-    "rocDate": "115年12月30日",
-    "title": "波段觀察看板 20261230_084153",
+    "dateKey": "20261231",
+    "rocDate": "115年12月31日",
+    "title": "波段觀察看板 20261231_084201",
     "n_stocks": 96,
-    "n_watch": 15,
-    "meta": "共 96 檔｜需關注 15 檔｜依「出場 → 停利 → 進場 → 警示」排序",
-    "page": "swing/20261230.html"
+    "n_watch": 14,
+    "meta": "共 96 檔｜需關注 14 檔｜依「出場 → 停利 → 進場 → 警示」排序",
+    "page": "swing/20261231.html"
   }
 }
